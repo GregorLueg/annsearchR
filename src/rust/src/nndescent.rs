@@ -102,7 +102,7 @@ fn rs_nndescent_query(
             q,
             idx,
             k,
-            epsilon.and_then(num_traits::cast),
+            epsilon.map(|e| num_traits::cast(e).expect("finite f64 casts into the index float")),
             return_dist,
             verbosity,
         )
@@ -141,7 +141,7 @@ fn rs_nndescent_self(
         query_nndescent_self(
             idx,
             k,
-            epsilon.and_then(num_traits::cast),
+            epsilon.map(|e| num_traits::cast(e).expect("finite f64 casts into the index float")),
             return_dist,
             verbosity,
         )

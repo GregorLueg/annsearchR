@@ -269,7 +269,13 @@ NNDescentIndex <- R6::R6Class(
       if (missing(value)) {
         return(private$.epsilon)
       }
-      checkmate::qassert(value, c("0", "N1[0,)"), .var.name = "epsilon")
+      checkmate::assertNumber(
+        value,
+        lower = 0,
+        finite = TRUE,
+        null.ok = TRUE,
+        .var.name = "epsilon"
+      )
       private$.epsilon <- if (is.null(value)) NULL else as.double(value)
     },
     #' @field k_graph Integer. Degree of the built graph. Read-only.
