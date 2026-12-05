@@ -57,6 +57,7 @@ reference:
       - NNDescentIndex
       - VamanaIndex
       - NsgIndex
+      - PipnnIndex
       - RnnDescentIndex
   - title: "kNN graphs"
     desc: "The kNN graph of the data, no index kept"

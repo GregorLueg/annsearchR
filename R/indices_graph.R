@@ -172,8 +172,10 @@ NNDescentIndex <- R6::R6Class(
     #' local join. `NULL` uses `min(k_graph, 60)`.
     #' @param n_trees Integer or `NULL`. Random projection trees for the seed
     #' graph. `NULL` uses `min(5 + round(sqrt(n) / 20), 64)`.
-    #' @param ef_search Integer or `NULL`. Beam width at query time. `NULL`
-    #' uses `clamp(2 * k, 50, 200)`. Can be changed after the build.
+    #' @param epsilon Numeric or `NULL`. Search bound relaxation at query time:
+    #' the walk stops once no candidate lies within the current kth distance
+    #' relaxed by `epsilon`. Higher gives more recall, slower queries. `NULL`
+    #' uses 0.2. Can be changed after the build.
     #' @param seed Integer. Fixes the seed graph and the sampling.
     #' @param precision String. `"float"` stores the data as f32, `"double"`
     #' as f64.
@@ -188,7 +190,7 @@ NNDescentIndex <- R6::R6Class(
       max_iter = NULL,
       max_candidates = NULL,
       n_trees = NULL,
-      ef_search = NULL,
+      epsilon = NULL,
       seed = 42L,
       precision = c("float", "double"),
       .verbose = FALSE
@@ -229,7 +231,7 @@ NNDescentIndex <- R6::R6Class(
       }
       private$attach(ptr)
       private$.k_graph <- as.integer(k_graph)
-      self$ef_search <- ef_search
+      self$epsilon <- epsilon
     },
 
     #' @description
@@ -262,12 +264,13 @@ NNDescentIndex <- R6::R6Class(
     }
   ),
   active = list(
-    #' @field ef_search Integer or `NULL`. Beam width at query time.
-    ef_search = function(value) {
+    #' @field epsilon Numeric or `NULL`. Search bound relaxation at query time.
+    epsilon = function(value) {
       if (missing(value)) {
-        return(private$.ef_search)
+        return(private$.epsilon)
       }
-      private$.ef_search <- .as_knob(value, .var.name = "ef_search")
+      checkmate::qassert(value, c("0", "N1[0,)"), .var.name = "epsilon")
+      private$.epsilon <- if (is.null(value)) NULL else as.double(value)
     },
     #' @field k_graph Integer. Degree of the built graph. Read-only.
     k_graph = function(value) {
@@ -278,17 +281,17 @@ NNDescentIndex <- R6::R6Class(
     }
   ),
   private = list(
-    .ef_search = NULL,
+    .epsilon = NULL,
     .k_graph = NULL,
     knobs = function() {
-      list(k_graph = private$.k_graph, ef_search = private$.ef_search)
+      list(k_graph = private$.k_graph, epsilon = private$.epsilon)
     },
     query = function(newdata, k, return_dist, verbose) {
       rs_nndescent_query(
         private$ptr,
         newdata,
         k,
-        private$.ef_search,
+        private$.epsilon,
         private$sqrt,
         return_dist,
         verbose
@@ -298,7 +301,7 @@ NNDescentIndex <- R6::R6Class(
       rs_nndescent_self(
         private$ptr,
         k,
-        private$.ef_search,
+        private$.epsilon,
         private$sqrt,
         return_dist,
         verbose
@@ -534,6 +537,153 @@ VamanaIndex <- R6::R6Class(
     },
     query_self_impl = function(k, return_dist, verbose) {
       rs_vamana_self(
+        private$ptr,
+        k,
+        private$.ef_search,
+        private$sqrt,
+        return_dist,
+        verbose
+      )
+    }
+  )
+)
+
+# pipnn ------------------------------------------------------------------------
+
+#' PiPNN index
+#'
+#' @description
+#' Flat graph like [VamanaIndex], built without a single beam search: the data
+#' are cut into overlapping leaves by randomised ball carving, every point
+#' links to its `leaf_k` nearest in-leaf neighbours (one GEMM per leaf),
+#' HashPrune keeps up to `l_max` candidates per node and a final RobustPrune
+#' trims to `r`. Searched with the same beam walk as Vamana. Deterministic for
+#' a `seed`. Euclidean and cosine only.
+#'
+#' @references
+#' Rubel et al. (2026). PiPNN. *arXiv* 2602.21247.
+#' <https://arxiv.org/abs/2602.21247>
+#'
+#' @examples
+#' x <- generate_clustered_data(1000L, 16L)$data
+#' idx <- PipnnIndex$new(x)
+#' res <- idx$predict(x[1:5, ], k = 10L)
+#'
+#' @export
+PipnnIndex <- R6::R6Class(
+  "PipnnIndex",
+  inherit = AnnIndex,
+  public = list(
+    #' @description
+    #' Build the index.
+    #'
+    #' @param data Numeric matrix or data.frame. Samples x features. An index
+    #' pointer is also accepted; [load_ann_index()] uses that path.
+    #' @param metric String. One of `c("euclidean", "sqeuclidean", "cosine")`.
+    #' @param r Integer. Maximum out-degree.
+    #' @param alpha Numeric. RobustPrune slack on squared distances. Above 1
+    #' keeps longer edges.
+    #' @param l_max Integer, at most 255. HashPrune reservoir slots per node.
+    #' @param leaf_k Integer. Nearest in-leaf neighbours each point links to,
+    #' both ways.
+    #' @param c_max Integer. Largest leaf.
+    #' @param c_min Integer. Partition children smaller than this are merged.
+    #' @param fanout Integer vector. Leaders each point joins, one entry per
+    #' recursion depth.
+    #' @param replicas Integer. Independent partitions streamed into the same
+    #' reservoirs. More gives a better graph and a slower build.
+    #' @param random_links Integer. Random candidates added to each node's
+    #' final prune, which keeps edges between well separated clusters.
+    #' @param ef_search Integer or `NULL`. Beam width at query time. `NULL`
+    #' uses 75. Can be changed after the build.
+    #' @param seed Integer. Fixes the partitions.
+    #' @param precision String. `"float"` stores the data as f32, `"double"`
+    #' as f64.
+    #' @param .verbose Boolean or integer. Build progress from Rust: `0` or
+    #' `FALSE` silent, `1` or `TRUE` progress, `2` adds timed build stages.
+    initialize = function(
+      data,
+      metric = c("euclidean", "sqeuclidean", "cosine"),
+      r = 32L,
+      alpha = 1.2,
+      l_max = 64L,
+      leaf_k = 3L,
+      c_max = 512L,
+      c_min = 128L,
+      fanout = c(8L, 2L),
+      replicas = 1L,
+      random_links = 4L,
+      ef_search = NULL,
+      seed = 42L,
+      precision = c("float", "double"),
+      .verbose = FALSE
+    ) {
+      metric <- match.arg(metric)
+      precision <- match.arg(precision)
+      private$algo <- "pipnn"
+      private$set_metric(metric, c("euclidean", "sqeuclidean", "cosine"))
+      checkmate::qassert(r, "X1[1,)")
+      checkmate::qassert(alpha, "N1[1,)")
+      checkmate::qassert(l_max, "X1[1,255]")
+      checkmate::qassert(leaf_k, "X1[1,)")
+      checkmate::qassert(c_max, "X1[1,)")
+      checkmate::qassert(c_min, "X1[1,)")
+      checkmate::qassert(fanout, "X+[1,)")
+      checkmate::qassert(replicas, "X1[1,)")
+      checkmate::qassert(random_links, "X1[0,)")
+      checkmate::qassert(seed, "X1[0,)")
+      checkmate::assertChoice(precision, c("float", "double"))
+      .verbose <- .as_verbosity(.verbose)
+
+      ptr <- if (.is_ptr(data)) {
+        data
+      } else {
+        rs_pipnn_build(
+          .as_ann_matrix(data),
+          private$core_metric,
+          as.integer(r),
+          as.double(alpha),
+          as.integer(l_max),
+          as.integer(leaf_k),
+          as.integer(c_max),
+          as.integer(c_min),
+          as.integer(fanout),
+          as.integer(replicas),
+          as.integer(random_links),
+          as.integer(seed),
+          precision,
+          .verbose
+        )
+      }
+      private$attach(ptr)
+      self$ef_search <- ef_search
+    }
+  ),
+  active = list(
+    #' @field ef_search Integer or `NULL`. Beam width at query time.
+    ef_search = function(value) {
+      if (missing(value)) {
+        return(private$.ef_search)
+      }
+      private$.ef_search <- .as_knob(value, .var.name = "ef_search")
+    }
+  ),
+  private = list(
+    .ef_search = NULL,
+    knobs = function() list(ef_search = private$.ef_search),
+    query = function(newdata, k, return_dist, verbose) {
+      rs_pipnn_query(
+        private$ptr,
+        newdata,
+        k,
+        private$.ef_search,
+        private$sqrt,
+        return_dist,
+        verbose
+      )
+    },
+    query_self_impl = function(k, return_dist, verbose) {
+      rs_pipnn_self(
         private$ptr,
         k,
         private$.ef_search,

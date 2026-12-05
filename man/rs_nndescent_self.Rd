@@ -4,14 +4,14 @@
 \alias{rs_nndescent_self}
 \title{Self-query an NN-Descent index}
 \usage{
-rs_nndescent_self(ptr, k, ef_search, sqrt, return_dist, verbose)
+rs_nndescent_self(ptr, k, epsilon, sqrt, return_dist, verbose)
 }
 \arguments{
 \item{ptr}{External pointer to the index.}
 
 \item{k}{Integer. Number of neighbours, including the point itself.}
 
-\item{ef_search}{Integer or \code{NULL}. Beam width at query time.}
+\item{epsilon}{Numeric or \code{NULL}. Search bound relaxation at query time.}
 
 \item{sqrt}{Boolean. Square root the distances (true Euclidean).}
 

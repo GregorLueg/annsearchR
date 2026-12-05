@@ -3,13 +3,13 @@
 
 use ann_search_rs::prelude::{parse_annsearch_verbosity, NNDescentKnnParams};
 use ann_search_rs::{
-    build_knn_graph_nndescent, build_nndescent_index, extract_nndescent_knn,
-    query_nndescent_index, query_nndescent_self,
+    build_knn_graph_nndescent, build_nndescent_index, extract_nndescent_knn, query_nndescent_index,
+    query_nndescent_self,
 };
 use extendr_api::prelude::*;
 use extendr_api::Result;
 
-use crate::convert::{opt_usize, pack_knn_graph, r_err, r_to_flat};
+use crate::convert::{opt_f64, opt_usize, pack_knn_graph, r_err, r_to_flat};
 use crate::handle::{build_prec, query_prec, self_prec, AnnIndex};
 
 /// Build an NN-Descent index
@@ -76,7 +76,7 @@ fn rs_nndescent_build(
 /// @param ptr External pointer to the index.
 /// @param data Numeric matrix. Queries x features.
 /// @param k Integer. Number of neighbours.
-/// @param ef_search Integer or `NULL`. Beam width at query time.
+/// @param epsilon Numeric or `NULL`. Search bound relaxation at query time.
 /// @param sqrt Boolean. Square root the distances (true Euclidean).
 /// @param return_dist Boolean. Return the distances.
 /// @param verbose Integer. 0 silent, 1 progress, 2 detailed.
@@ -90,15 +90,22 @@ fn rs_nndescent_query(
     ptr: ExternalPtr<AnnIndex>,
     data: RMatrix<f64>,
     k: i32,
-    ef_search: Nullable<i32>,
+    epsilon: Nullable<f64>,
     sqrt: bool,
     return_dist: bool,
     verbose: i32,
 ) -> Result<Robj> {
     let verbosity = parse_annsearch_verbosity(verbose as usize);
-    let (k, ef_search) = (k as usize, opt_usize(ef_search));
+    let (k, epsilon) = (k as usize, opt_f64(epsilon));
     query_prec!(ptr, NNDescent, "nndescent", data, k, sqrt, |idx, q| {
-        query_nndescent_index(q, idx, k, ef_search, return_dist, verbosity)
+        query_nndescent_index(
+            q,
+            idx,
+            k,
+            epsilon.and_then(num_traits::cast),
+            return_dist,
+            verbosity,
+        )
     })
 }
 
@@ -110,7 +117,7 @@ fn rs_nndescent_query(
 ///
 /// @param ptr External pointer to the index.
 /// @param k Integer. Number of neighbours, including the point itself.
-/// @param ef_search Integer or `NULL`. Beam width at query time.
+/// @param epsilon Numeric or `NULL`. Search bound relaxation at query time.
 /// @param sqrt Boolean. Square root the distances (true Euclidean).
 /// @param return_dist Boolean. Return the distances.
 /// @param verbose Integer. 0 silent, 1 progress, 2 detailed.
@@ -123,15 +130,21 @@ fn rs_nndescent_query(
 fn rs_nndescent_self(
     ptr: ExternalPtr<AnnIndex>,
     k: i32,
-    ef_search: Nullable<i32>,
+    epsilon: Nullable<f64>,
     sqrt: bool,
     return_dist: bool,
     verbose: i32,
 ) -> Result<Robj> {
     let verbosity = parse_annsearch_verbosity(verbose as usize);
-    let (k, ef_search) = (k as usize, opt_usize(ef_search));
+    let (k, epsilon) = (k as usize, opt_f64(epsilon));
     self_prec!(ptr, NNDescent, "nndescent", k, sqrt, |idx| {
-        query_nndescent_self(idx, k, ef_search, return_dist, verbosity)
+        query_nndescent_self(
+            idx,
+            k,
+            epsilon.and_then(num_traits::cast),
+            return_dist,
+            verbosity,
+        )
     })
 }
 

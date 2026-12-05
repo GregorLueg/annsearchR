@@ -20,6 +20,7 @@ pub mod kmknn;
 pub mod lsh;
 pub mod nndescent;
 pub mod nsg;
+pub mod pipnn;
 pub mod rnn_descent;
 pub mod soar;
 pub mod vamana;
@@ -44,5 +45,6 @@ extendr_module! {
     use nndescent;
     use vamana;
     use nsg;
+    use pipnn;
     use rnn_descent;
 }

@@ -21,7 +21,8 @@ method_labels <- c(
   hnsw = "HNSW",
   annoy = "Annoy",
   nndescent = "NN-Descent",
-  ivf = "IVF"
+  ivf = "IVF",
+  pipnn = "PiPNN"
 )
 min_recall <- 0.8
 
