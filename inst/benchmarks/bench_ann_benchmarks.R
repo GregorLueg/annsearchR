@@ -46,7 +46,7 @@ annoy_trees <- 50L
 search_k_grid <- k * annoy_trees * c(1L, 2L, 5L, 10L, 20L, 50L, 100L)
 nprobe_grid <- c(2L, 4L, 8L, 16L, 32L, 64L, 128L)
 nndescent_k_graph <- 30L
-epsilon_grid <- c(0, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3)
+epsilon_grid <- c(0, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.75, 1)
 
 # data -------------------------------------------------------------------------
 
