@@ -1,3 +1,13 @@
+# annsearchR 0.4.0
+
+- Built on ann-search-rs 0.14.0. Faster NN-Descent builds and queries, and
+  faster IVF and kMkNN queries. Indices saved with 0.3.0 still load.
+- New `PipnnIndex`: a flat graph built without beam searches, Euclidean and
+  cosine only.
+- Breaking: `NNDescentIndex` swaps `ef_search` for `epsilon`, the search bound
+  relaxation (default 0.2). NN-Descent, Vamana, NSG and RNN-Descent results
+  can differ at the same seed.
+
 # annsearchR 0.3.0
 
 - Built on ann-search-rs 0.13.1. Faster IVF and KMKNN, faster NN-Descent

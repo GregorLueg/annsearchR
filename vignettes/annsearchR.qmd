@@ -108,7 +108,8 @@ The knobs per index:
 | Index | Knob(s) |
 |---|---|
 | `HnswIndex` | `ef_search` |
-| `NNDescentIndex`, `VamanaIndex`, `NsgIndex` | `ef_search` |
+| `VamanaIndex`, `PipnnIndex`, `NsgIndex` | `ef_search` |
+| `NNDescentIndex` | `epsilon` |
 | `RnnDescentIndex` | `ef_search`, `k_search` |
 | `AnnoyIndex`, `KdTreeIndex`, `BallTreeIndex` | `search_budget` |
 | `IvfIndex`, `SoarIndex` | `nprobe` |
@@ -134,6 +135,7 @@ indices <- list(
   lsh = LshIndex,
   nndescent = NNDescentIndex,
   vamana = VamanaIndex,
+  pipnn = PipnnIndex,
   nsg = NsgIndex,
   rnndescent = RnnDescentIndex
 )
@@ -163,13 +165,15 @@ recall on Fashion-MNIST and SIFT.
 What each family does:
 
 * **Exact:** `ExhaustiveIndex` scores every point. `KmknnIndex` prunes whole
-  k-means clusters by the triangle inequality, with the same answers. On
-  Fashion-MNIST and SIFT brute force won, so time both on your data.
-* **Graphs:** `HnswIndex`, `VamanaIndex`, `NsgIndex` and `RnnDescentIndex`
-  build a navigable neighbour graph and walk it. `NNDescentIndex` builds the
-  kNN graph directly, which makes it the one to use when you want the graph of
-  the data itself (see below). In the benchmarks HNSW had the best recall per
-  query time.
+  k-means clusters by the triangle inequality, with the same answers. With
+  10 threads KMKNN won on Fashion-MNIST and SIFT, on one thread the two were
+  level, so time both on your data.
+* **Graphs:** `HnswIndex`, `VamanaIndex`, `PipnnIndex`, `NsgIndex` and
+  `RnnDescentIndex` build a navigable neighbour graph and walk it. PiPNN skips
+  the beam searches during the build, so it builds 4 to 9x faster than HNSW,
+  for 6 to 33% fewer queries per second. `NNDescentIndex` builds the kNN graph directly, which makes
+  it the one to use when you want the graph of the data itself (see below). In
+  the benchmarks HNSW and NN-Descent traded the lead on queries per second.
 * **Partitions:** `IvfIndex` cuts the space into k-means cells and searches the
   closest `nprobe` of them. `SoarIndex` adds a second cell per point.
   `LshIndex` buckets points by random projections.

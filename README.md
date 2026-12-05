@@ -17,13 +17,13 @@ often as you like. The backbone is the Rust crate
 
 ### Indices
 
-Thirteen CPU indices, all behind the same `$new()` / `$predict()` interface:
+Fourteen CPU indices, all behind the same `$new()` / `$predict()` interface:
 
 - **Exact:** brute force (SIMD and GEMM with Apple Accelerate on macOS) and
   kMkNN
 - **Trees:** Annoy, k-d forest and ball tree
 - **Partitions:** IVF, SOAR and LSH
-- **Graphs:** HNSW, NN-Descent, Vamana, NSG and RNN-Descent
+- **Graphs:** HNSW, NN-Descent, Vamana, PiPNN, NSG and RNN-Descent
 
 Euclidean, squared Euclidean, cosine and Manhattan distances, f32 or f64
 storage, multi-threaded via Rayon. Indices can be saved to disk and loaded
@@ -35,8 +35,8 @@ keeping an index.
 
 At equal recall on the [ann-benchmarks](https://ann-benchmarks.com) datasets,
 annsearchR's HNSW runs about 2x the queries per second of RcppHNSW with 10
-threads and 3.7 to 4.2x on one thread. NN-Descent is 4.3 to 18x faster than
-rnndescent and Annoy 1.5 to 3.5x faster than RcppAnnoy. The full comparison
+threads and 3.8 to 4.2x on one thread. NN-Descent is 6 to 63x faster than
+rnndescent and Annoy 1.5 to 3.7x faster than RcppAnnoy. The full comparison
 against RcppHNSW, RcppAnnoy, BiocNeighbors, rnndescent, FNN and RANN on
 Fashion-MNIST and SIFT-128 is in the
 [benchmarks article](https://gregorlueg.github.io/annsearchR/articles/benchmarks.html).
