@@ -19,7 +19,7 @@ These are numbers from one machine on one day with annsearchR 0.4.0
 (ann-search-rs 0.14.0), frozen here rather than rebuilt with the package. 
 Everything needed to rerun them is in
 
-[`inst/benchmarks/`](https://github.com/GregorLueg/annsearchR/tree/main/inst/benchmarks).
+[`inst/benchmarks/`](https://github.com/bixverse/annsearchR/tree/main/inst/benchmarks).
 
 ## Setup
 

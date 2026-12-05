@@ -21,7 +21,7 @@ annsearchR::ann_set_threads(2L)
 ```
 
 annsearchR gives R the CPU indices of the Rust crate
-[ann-search-rs](https://github.com/GregorLueg/ann-search-rs). You build an
+[ann-search-rs](https://github.com/bixverse/ann-search-rs). You build an
 index once, it lives in Rust memory behind an R6 object, and you query it as
 often as you like. Thirteen index types share one interface, so swapping HNSW
 for IVF is a one-word change.
@@ -158,7 +158,7 @@ comparison
 
 These are default settings on small, easy data with two threads, so read the
 table for the shape of things, not as a benchmark. For that, see the
-[benchmarks article](https://gregorlueg.github.io/annsearchR/articles/benchmarks.html), which compares annsearchR
+[benchmarks article](https://bixverse.github.io/annsearchR/articles/benchmarks.html), which compares annsearchR
 against RcppHNSW, RcppAnnoy, BiocNeighbors, rnndescent, FNN and RANN at equal
 recall on Fashion-MNIST and SIFT.
 

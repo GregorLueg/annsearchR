@@ -13,9 +13,9 @@ R interface to the Rust crate 'ann-search-rs'. Build an exact or approximate nea
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://gregorlueg.github.io/annsearchR/}
-  \item \url{https://github.com/GregorLueg/annsearchR}
-  \item Report bugs at \url{https://github.com/GregorLueg/annsearchR/issues}
+  \item \url{https://bixverse.github.io/annsearchR/}
+  \item \url{https://github.com/bixverse/annsearchR}
+  \item Report bugs at \url{https://github.com/bixverse/annsearchR/issues}
 }
 
 }

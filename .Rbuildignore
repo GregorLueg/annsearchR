@@ -24,3 +24,5 @@
 ^tools/vendor\.sh$
 ^cran-comments\.md$
 ^CRAN-SUBMISSION$
+^AGENTS\.md$
+^CLAUDE\.md$

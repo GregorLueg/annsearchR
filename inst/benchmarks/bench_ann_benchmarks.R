@@ -58,7 +58,7 @@ load_dataset <- function(name) {
     old <- options(timeout = max(3600, getOption("timeout")))
     on.exit(options(old), add = TRUE)
     url <- if (is_tahoe) {
-      "https://github.com/GregorLueg/annsearchR/releases/download/bench-data/%s.hdf5"
+      "https://github.com/bixverse/annsearchR/releases/download/bench-data/%s.hdf5"
     } else {
       "http://ann-benchmarks.com/%s.hdf5"
     }

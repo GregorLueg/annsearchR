@@ -1,17 +1,17 @@
 # annsearchR <img src="man/figures/logo.png" align="right" height="138" alt="annsearchR logo" />
 
-[![r_package](https://img.shields.io/github/r-package/v/GregorLueg/annsearchR?label=R_package&color=orange)](https://github.com/GregorLueg/annsearchR/blob/main/DESCRIPTION)
+[![r_package](https://img.shields.io/github/r-package/v/bixverse/annsearchR?label=R_package&color=orange)](https://github.com/bixverse/annsearchR/blob/main/DESCRIPTION)
 [![CRAN status](https://www.r-pkg.org/badges/version/annsearchR)](https://CRAN.R-project.org/package=annsearchR)
-[![annsearchR status badge](https://gregorlueg.r-universe.dev/annsearchR/badges/version)](https://gregorlueg.r-universe.dev/annsearchR)
-[![CI](https://github.com/GregorLueg/annsearchR/actions/workflows/R-cmd-check.yml/badge.svg)](https://github.com/GregorLueg/annsearchR/actions/workflows/R-cmd-check.yml)
+[![annsearchR status badge](https://bixverse.r-universe.dev/annsearchR/badges/version)](https://bixverse.r-universe.dev/annsearchR)
+[![CI](https://github.com/bixverse/annsearchR/actions/workflows/R-cmd-check.yml/badge.svg)](https://github.com/bixverse/annsearchR/actions/workflows/R-cmd-check.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![pkgdown](https://img.shields.io/badge/pkgdown-website-1b5e9f?logo=github)](https://gregorlueg.github.io/annsearchR/)
+[![pkgdown](https://img.shields.io/badge/pkgdown-website-1b5e9f?logo=github)](https://bixverse.github.io/annsearchR/)
 [![extendr](https://img.shields.io/badge/extendr-^0.9.0-276DC2)](https://extendr.rs/extendr/extendr_api/)
 
 **Rust-accelerated** exact and approximate nearest neighbour search for R.
 Build an index once, keep it in memory behind an R6 object and query it as
 often as you like. The backbone is the Rust crate
-[ann-search-rs](https://github.com/GregorLueg/ann-search-rs).
+[ann-search-rs](https://github.com/bixverse/ann-search-rs).
 
 ## Overview
 
@@ -39,7 +39,7 @@ threads and 3.8 to 4.2x on one thread. NN-Descent is 6 to 63x faster than
 rnndescent and Annoy 1.5 to 3.7x faster than RcppAnnoy. The full comparison
 against RcppHNSW, RcppAnnoy, BiocNeighbors, rnndescent, FNN and RANN on
 Fashion-MNIST and SIFT-128 is in the
-[benchmarks article](https://gregorlueg.github.io/annsearchR/articles/benchmarks.html).
+[benchmarks article](https://bixverse.github.io/annsearchR/articles/benchmarks.html).
 
 ## Installation
 
@@ -55,14 +55,14 @@ below).
 
 ### r-universe
 
-[r-universe.dev](https://gregorlueg.r-universe.dev/annsearchR) builds every
+[r-universe.dev](https://bixverse.r-universe.dev/annsearchR) builds every
 commit to main as a pre-compiled binary, so you get fixes before they hit
 CRAN.
 
 ```r
 install.packages(
   'annsearchR',
-  repos = c('https://gregorlueg.r-universe.dev', 'https://cloud.r-project.org')
+  repos = c('https://bixverse.r-universe.dev', 'https://cloud.r-project.org')
 )
 ```
 
@@ -83,7 +83,7 @@ Download and run the installer from [rustup.rs](https://rustup.rs/).
 Restart your terminal, check `rustc --version` reports 1.90 or newer, then:
 
 ```r
-remotes::install_github("GregorLueg/annsearchR")
+remotes::install_github("bixverse/annsearchR")
 ```
 
 ## How to use the package ... ?
@@ -97,8 +97,8 @@ res <- hnsw$predict(dat[1:500, ], k = 10L)
 ```
 
 For everything else, please check out the
-[website](https://gregorlueg.github.io/annsearchR/index.html) and the
-[getting started vignette](https://gregorlueg.github.io/annsearchR/articles/annsearchR.html).
+[website](https://bixverse.github.io/annsearchR/index.html) and the
+[getting started vignette](https://bixverse.github.io/annsearchR/articles/annsearchR.html).
 
 ## License
 
@@ -121,3 +121,14 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+<p align="center">
+  <a href="https://github.com/bixverse">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bixverse/.github/main/profile/assets/bixverse-dark.png">
+      <img alt="Part of bixverse" src="https://raw.githubusercontent.com/bixverse/.github/main/profile/assets/bixverse-light.png" width="240">
+    </picture>
+  </a>
+</p>
