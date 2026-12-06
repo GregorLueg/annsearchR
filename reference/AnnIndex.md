@@ -3,15 +3,15 @@
 Holds a pointer to an index living in Rust memory, plus the bits R needs
 to talk to it (metric, precision, shape). Never instantiated directly:
 use one of the algorithm classes such as
-[HnswIndex](https://gregorlueg.github.io/annsearchR/reference/HnswIndex.md),
-[AnnoyIndex](https://gregorlueg.github.io/annsearchR/reference/AnnoyIndex.md)
+[HnswIndex](https://bixverse.github.io/annsearchR/reference/HnswIndex.md),
+[AnnoyIndex](https://bixverse.github.io/annsearchR/reference/AnnoyIndex.md)
 or
-[ExhaustiveIndex](https://gregorlueg.github.io/annsearchR/reference/ExhaustiveIndex.md).
+[ExhaustiveIndex](https://bixverse.github.io/annsearchR/reference/ExhaustiveIndex.md).
 
 The index itself is not serialised by
 [`base::saveRDS()`](https://rdrr.io/r/base/readRDS.html). A restored
 object holds a dead pointer and every method errors. Use `$save()` and
-[`load_ann_index()`](https://gregorlueg.github.io/annsearchR/reference/load_ann_index.md)
+[`load_ann_index()`](https://bixverse.github.io/annsearchR/reference/load_ann_index.md)
 instead.
 
 ## Active bindings
@@ -122,7 +122,7 @@ indexed sample.
 ### `AnnIndex$save()`
 
 Write the index to a directory. Read it back with
-[`load_ann_index()`](https://gregorlueg.github.io/annsearchR/reference/load_ann_index.md).
+[`load_ann_index()`](https://bixverse.github.io/annsearchR/reference/load_ann_index.md).
 
 #### Usage
 

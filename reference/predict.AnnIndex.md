@@ -1,7 +1,7 @@
 # Query an index
 
 S3 wrapper around the `$predict()` method of an
-[AnnIndex](https://gregorlueg.github.io/annsearchR/reference/AnnIndex.md).
+[AnnIndex](https://bixverse.github.io/annsearchR/reference/AnnIndex.md).
 
 ## Usage
 
@@ -15,7 +15,7 @@ predict(object, newdata, k = 15L, ...)
 - object:
 
   An
-  [AnnIndex](https://gregorlueg.github.io/annsearchR/reference/AnnIndex.md).
+  [AnnIndex](https://bixverse.github.io/annsearchR/reference/AnnIndex.md).
 
 - newdata:
 
@@ -32,4 +32,4 @@ predict(object, newdata, k = 15L, ...)
 ## Value
 
 A list with `idx` and `dist`. See
-[AnnIndex](https://gregorlueg.github.io/annsearchR/reference/AnnIndex.md).
+[AnnIndex](https://bixverse.github.io/annsearchR/reference/AnnIndex.md).

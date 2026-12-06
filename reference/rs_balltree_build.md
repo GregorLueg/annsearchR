@@ -1,7 +1,7 @@
 # Build a ball tree index
 
 **\[experimental\]** Use
-[BallTreeIndex](https://gregorlueg.github.io/annsearchR/reference/BallTreeIndex.md)
+[BallTreeIndex](https://bixverse.github.io/annsearchR/reference/BallTreeIndex.md)
 instead.
 
 ## Usage

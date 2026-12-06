@@ -2,7 +2,7 @@
 
 **\[experimental\]** Foundation-model style cell embeddings: anisotropy
 cone, rogue dimensions and heavy-tailed spectrum. Use
-[`generate_cell_embeddings()`](https://gregorlueg.github.io/annsearchR/reference/generate_cell_embeddings.md)
+[`generate_cell_embeddings()`](https://bixverse.github.io/annsearchR/reference/generate_cell_embeddings.md)
 instead.
 
 ## Usage

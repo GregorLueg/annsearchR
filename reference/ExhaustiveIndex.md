@@ -6,11 +6,11 @@ approximate indices against, and faster than you might think up to a few
 hundred thousand samples. Large query batches go through a blocked GEMM
 path, which on macOS runs on Apple Accelerate, so it can outrun the
 thread count set by
-[`ann_set_threads()`](https://gregorlueg.github.io/annsearchR/reference/ann_set_threads.md).
+[`ann_set_threads()`](https://bixverse.github.io/annsearchR/reference/ann_set_threads.md).
 
 ## Super class
 
-[`AnnIndex`](https://gregorlueg.github.io/annsearchR/reference/AnnIndex.md)
+[`AnnIndex`](https://bixverse.github.io/annsearchR/reference/AnnIndex.md)
 -\> `ExhaustiveIndex`
 
 ## Methods
@@ -23,10 +23,10 @@ thread count set by
 
 Inherited methods
 
-- [`AnnIndex$predict()`](https://gregorlueg.github.io/annsearchR/reference/AnnIndex.html#method-predict)
-- [`AnnIndex$print()`](https://gregorlueg.github.io/annsearchR/reference/AnnIndex.html#method-print)
-- [`AnnIndex$query_self()`](https://gregorlueg.github.io/annsearchR/reference/AnnIndex.html#method-query_self)
-- [`AnnIndex$save()`](https://gregorlueg.github.io/annsearchR/reference/AnnIndex.html#method-save)
+- [`AnnIndex$predict()`](https://bixverse.github.io/annsearchR/reference/AnnIndex.html#method-predict)
+- [`AnnIndex$print()`](https://bixverse.github.io/annsearchR/reference/AnnIndex.html#method-print)
+- [`AnnIndex$query_self()`](https://bixverse.github.io/annsearchR/reference/AnnIndex.html#method-query_self)
+- [`AnnIndex$save()`](https://bixverse.github.io/annsearchR/reference/AnnIndex.html#method-save)
 
 ------------------------------------------------------------------------
 
@@ -49,7 +49,7 @@ Build the index.
 
   Numeric matrix or data.frame. Samples x features. An index pointer is
   also accepted;
-  [`load_ann_index()`](https://gregorlueg.github.io/annsearchR/reference/load_ann_index.md)
+  [`load_ann_index()`](https://bixverse.github.io/annsearchR/reference/load_ann_index.md)
   uses that path.
 
 - `metric`:

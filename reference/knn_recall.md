@@ -15,7 +15,7 @@ knn_recall(truth, approx, k = NULL)
 
   Integer matrix. Queries x k true neighbour indices, e.g. the `idx`
   element from an
-  [ExhaustiveIndex](https://gregorlueg.github.io/annsearchR/reference/ExhaustiveIndex.md).
+  [ExhaustiveIndex](https://bixverse.github.io/annsearchR/reference/ExhaustiveIndex.md).
 
 - approx:
 

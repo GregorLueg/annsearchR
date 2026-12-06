@@ -1,7 +1,7 @@
 # Build an IVF index
 
 **\[experimental\]** Use
-[IvfIndex](https://gregorlueg.github.io/annsearchR/reference/IvfIndex.md)
+[IvfIndex](https://bixverse.github.io/annsearchR/reference/IvfIndex.md)
 instead.
 
 ## Usage

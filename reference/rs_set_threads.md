@@ -1,7 +1,7 @@
 # Set the number of threads used for builds and queries
 
 **\[experimental\]** Installs a dedicated Rayon pool. Use
-[`ann_set_threads()`](https://gregorlueg.github.io/annsearchR/reference/ann_set_threads.md)
+[`ann_set_threads()`](https://bixverse.github.io/annsearchR/reference/ann_set_threads.md)
 instead.
 
 ## Usage

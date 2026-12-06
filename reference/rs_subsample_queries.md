@@ -2,7 +2,7 @@
 
 **\[experimental\]** Draws rows from `x` and adds light Gaussian noise.
 Use
-[`subsample_queries()`](https://gregorlueg.github.io/annsearchR/reference/subsample_queries.md)
+[`subsample_queries()`](https://bixverse.github.io/annsearchR/reference/subsample_queries.md)
 instead.
 
 ## Usage

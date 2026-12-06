@@ -1,7 +1,7 @@
 # Build an NSG index
 
 **\[experimental\]** Use
-[NsgIndex](https://gregorlueg.github.io/annsearchR/reference/NsgIndex.md)
+[NsgIndex](https://bixverse.github.io/annsearchR/reference/NsgIndex.md)
 instead.
 
 ## Usage

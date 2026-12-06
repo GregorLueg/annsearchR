@@ -1,7 +1,7 @@
 # Build the NN-Descent kNN graph without an index
 
 **\[experimental\]** Use
-[`knn_graph_nndescent()`](https://gregorlueg.github.io/annsearchR/reference/knn_graph_nndescent.md)
+[`knn_graph_nndescent()`](https://bixverse.github.io/annsearchR/reference/knn_graph_nndescent.md)
 instead.
 
 ## Usage

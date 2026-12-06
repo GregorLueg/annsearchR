@@ -1,7 +1,7 @@
 # Build a SOAR index
 
 **\[experimental\]** Use
-[SoarIndex](https://gregorlueg.github.io/annsearchR/reference/SoarIndex.md)
+[SoarIndex](https://bixverse.github.io/annsearchR/reference/SoarIndex.md)
 instead.
 
 ## Usage

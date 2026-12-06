@@ -2,7 +2,7 @@
 
 **\[experimental\]** Cell types on a low-dimensional manifold inside a
 higher-dimensional space, with trajectories between them. Use
-[`generate_low_rank_data()`](https://gregorlueg.github.io/annsearchR/reference/generate_low_rank_data.md)
+[`generate_low_rank_data()`](https://bixverse.github.io/annsearchR/reference/generate_low_rank_data.md)
 instead.
 
 ## Usage

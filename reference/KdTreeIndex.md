@@ -1,7 +1,7 @@
 # kd forest index
 
 Forest of randomised kd spill-trees. Same trade as
-[AnnoyIndex](https://gregorlueg.github.io/annsearchR/reference/AnnoyIndex.md)
+[AnnoyIndex](https://bixverse.github.io/annsearchR/reference/AnnoyIndex.md)
 with axis-aligned splits instead of random hyperplanes: more trees means
 better recall and a larger index. Points near a split land in both
 children, which lets one descent recover neighbours a hard split would
@@ -21,7 +21,7 @@ Intelligence*, 36, 2227-2240.
 
 ## Super class
 
-[`AnnIndex`](https://gregorlueg.github.io/annsearchR/reference/AnnIndex.md)
+[`AnnIndex`](https://bixverse.github.io/annsearchR/reference/AnnIndex.md)
 -\> `KdTreeIndex`
 
 ## Active bindings
@@ -40,10 +40,10 @@ Intelligence*, 36, 2227-2240.
 
 Inherited methods
 
-- [`AnnIndex$predict()`](https://gregorlueg.github.io/annsearchR/reference/AnnIndex.html#method-predict)
-- [`AnnIndex$print()`](https://gregorlueg.github.io/annsearchR/reference/AnnIndex.html#method-print)
-- [`AnnIndex$query_self()`](https://gregorlueg.github.io/annsearchR/reference/AnnIndex.html#method-query_self)
-- [`AnnIndex$save()`](https://gregorlueg.github.io/annsearchR/reference/AnnIndex.html#method-save)
+- [`AnnIndex$predict()`](https://bixverse.github.io/annsearchR/reference/AnnIndex.html#method-predict)
+- [`AnnIndex$print()`](https://bixverse.github.io/annsearchR/reference/AnnIndex.html#method-print)
+- [`AnnIndex$query_self()`](https://bixverse.github.io/annsearchR/reference/AnnIndex.html#method-query_self)
+- [`AnnIndex$save()`](https://bixverse.github.io/annsearchR/reference/AnnIndex.html#method-save)
 
 ------------------------------------------------------------------------
 
@@ -69,7 +69,7 @@ Build the index.
 
   Numeric matrix or data.frame. Samples x features. An index pointer is
   also accepted;
-  [`load_ann_index()`](https://gregorlueg.github.io/annsearchR/reference/load_ann_index.md)
+  [`load_ann_index()`](https://bixverse.github.io/annsearchR/reference/load_ann_index.md)
   uses that path.
 
 - `metric`:

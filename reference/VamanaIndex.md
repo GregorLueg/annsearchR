@@ -2,7 +2,7 @@
 
 The flat graph from DiskANN: out-degree `r`, pruned in two passes with
 the relaxed-neighbour rule. Builds slower than
-[HnswIndex](https://gregorlueg.github.io/annsearchR/reference/HnswIndex.md)
+[HnswIndex](https://bixverse.github.io/annsearchR/reference/HnswIndex.md)
 at its cheapest setting, though the gap closes once you match on recall,
 and the index is a few per cent smaller.
 
@@ -15,7 +15,7 @@ Neural Information Processing Systems*, 32.
 
 ## Super class
 
-[`AnnIndex`](https://gregorlueg.github.io/annsearchR/reference/AnnIndex.md)
+[`AnnIndex`](https://bixverse.github.io/annsearchR/reference/AnnIndex.md)
 -\> `VamanaIndex`
 
 ## Active bindings
@@ -34,10 +34,10 @@ Neural Information Processing Systems*, 32.
 
 Inherited methods
 
-- [`AnnIndex$predict()`](https://gregorlueg.github.io/annsearchR/reference/AnnIndex.html#method-predict)
-- [`AnnIndex$print()`](https://gregorlueg.github.io/annsearchR/reference/AnnIndex.html#method-print)
-- [`AnnIndex$query_self()`](https://gregorlueg.github.io/annsearchR/reference/AnnIndex.html#method-query_self)
-- [`AnnIndex$save()`](https://gregorlueg.github.io/annsearchR/reference/AnnIndex.html#method-save)
+- [`AnnIndex$predict()`](https://bixverse.github.io/annsearchR/reference/AnnIndex.html#method-predict)
+- [`AnnIndex$print()`](https://bixverse.github.io/annsearchR/reference/AnnIndex.html#method-print)
+- [`AnnIndex$query_self()`](https://bixverse.github.io/annsearchR/reference/AnnIndex.html#method-query_self)
+- [`AnnIndex$save()`](https://bixverse.github.io/annsearchR/reference/AnnIndex.html#method-save)
 
 ------------------------------------------------------------------------
 
@@ -66,7 +66,7 @@ Build the index.
 
   Numeric matrix or data.frame. Samples x features. An index pointer is
   also accepted;
-  [`load_ann_index()`](https://gregorlueg.github.io/annsearchR/reference/load_ann_index.md)
+  [`load_ann_index()`](https://bixverse.github.io/annsearchR/reference/load_ann_index.md)
   uses that path.
 
 - `metric`:

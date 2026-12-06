@@ -1,7 +1,7 @@
 # Build an LSH index
 
 **\[experimental\]** Use
-[LshIndex](https://gregorlueg.github.io/annsearchR/reference/LshIndex.md)
+[LshIndex](https://bixverse.github.io/annsearchR/reference/LshIndex.md)
 instead.
 
 ## Usage

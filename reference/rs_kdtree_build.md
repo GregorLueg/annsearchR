@@ -1,7 +1,7 @@
 # Build a kd forest index
 
 **\[experimental\]** Use
-[KdTreeIndex](https://gregorlueg.github.io/annsearchR/reference/KdTreeIndex.md)
+[KdTreeIndex](https://bixverse.github.io/annsearchR/reference/KdTreeIndex.md)
 instead.
 
 ## Usage

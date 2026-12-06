@@ -1,7 +1,7 @@
 # Number of threads used for builds and queries
 
 **\[experimental\]** Use
-[`ann_get_threads()`](https://gregorlueg.github.io/annsearchR/reference/ann_get_threads.md)
+[`ann_get_threads()`](https://bixverse.github.io/annsearchR/reference/ann_get_threads.md)
 instead.
 
 ## Usage

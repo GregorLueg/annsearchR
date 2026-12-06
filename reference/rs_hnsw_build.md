@@ -1,7 +1,7 @@
 # Build an HNSW index
 
 **\[experimental\]** Use
-[HnswIndex](https://gregorlueg.github.io/annsearchR/reference/HnswIndex.md)
+[HnswIndex](https://bixverse.github.io/annsearchR/reference/HnswIndex.md)
 instead.
 
 ## Usage

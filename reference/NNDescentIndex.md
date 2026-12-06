@@ -5,7 +5,7 @@ graph of the data itself (UMAP, clustering)? `$extract_knn()` hands back
 the converged graph without any search, far cheaper than
 `$query_self()`. It reads the full kNN graph: `diversify_prob` only
 prunes the graph that queries walk. Only need the graph and never query?
-[`knn_graph_nndescent()`](https://gregorlueg.github.io/annsearchR/reference/knn_graph_nndescent.md)
+[`knn_graph_nndescent()`](https://bixverse.github.io/annsearchR/reference/knn_graph_nndescent.md)
 builds it without keeping an index around.
 
 ## References
@@ -17,14 +17,14 @@ International Conference on World Wide Web*, 577-586.
 
 ## Super class
 
-[`AnnIndex`](https://gregorlueg.github.io/annsearchR/reference/AnnIndex.md)
+[`AnnIndex`](https://bixverse.github.io/annsearchR/reference/AnnIndex.md)
 -\> `NNDescentIndex`
 
 ## Active bindings
 
-- `ef_search`:
+- `epsilon`:
 
-  Integer or `NULL`. Beam width at query time.
+  Numeric or `NULL`. Search bound relaxation at query time.
 
 - `k_graph`:
 
@@ -42,10 +42,10 @@ International Conference on World Wide Web*, 577-586.
 
 Inherited methods
 
-- [`AnnIndex$predict()`](https://gregorlueg.github.io/annsearchR/reference/AnnIndex.html#method-predict)
-- [`AnnIndex$print()`](https://gregorlueg.github.io/annsearchR/reference/AnnIndex.html#method-print)
-- [`AnnIndex$query_self()`](https://gregorlueg.github.io/annsearchR/reference/AnnIndex.html#method-query_self)
-- [`AnnIndex$save()`](https://gregorlueg.github.io/annsearchR/reference/AnnIndex.html#method-save)
+- [`AnnIndex$predict()`](https://bixverse.github.io/annsearchR/reference/AnnIndex.html#method-predict)
+- [`AnnIndex$print()`](https://bixverse.github.io/annsearchR/reference/AnnIndex.html#method-print)
+- [`AnnIndex$query_self()`](https://bixverse.github.io/annsearchR/reference/AnnIndex.html#method-query_self)
+- [`AnnIndex$save()`](https://bixverse.github.io/annsearchR/reference/AnnIndex.html#method-save)
 
 ------------------------------------------------------------------------
 
@@ -64,7 +64,7 @@ Build the index.
       max_iter = NULL,
       max_candidates = NULL,
       n_trees = NULL,
-      ef_search = NULL,
+      epsilon = NULL,
       seed = 42L,
       precision = c("float", "double"),
       .verbose = FALSE
@@ -76,7 +76,7 @@ Build the index.
 
   Numeric matrix or data.frame. Samples x features. An index pointer is
   also accepted;
-  [`load_ann_index()`](https://gregorlueg.github.io/annsearchR/reference/load_ann_index.md)
+  [`load_ann_index()`](https://bixverse.github.io/annsearchR/reference/load_ann_index.md)
   uses that path.
 
 - `metric`:
@@ -112,10 +112,12 @@ Build the index.
   Integer or `NULL`. Random projection trees for the seed graph. `NULL`
   uses `min(5 + round(sqrt(n) / 20), 64)`.
 
-- `ef_search`:
+- `epsilon`:
 
-  Integer or `NULL`. Beam width at query time. `NULL` uses
-  `clamp(2 * k, 50, 200)`. Can be changed after the build.
+  Numeric or `NULL`. Search bound relaxation at query time: the walk
+  stops once no candidate lies within the current kth distance relaxed
+  by `epsilon`. Higher gives more recall, slower queries. `NULL` uses
+  0.2. Can be changed after the build.
 
 - `seed`:
 

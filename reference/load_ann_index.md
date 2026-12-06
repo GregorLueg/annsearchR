@@ -2,7 +2,7 @@
 
 Reads the index bundle and its R-side parameters (metric, search knobs)
 back into the matching
-[AnnIndex](https://gregorlueg.github.io/annsearchR/reference/AnnIndex.md)
+[AnnIndex](https://bixverse.github.io/annsearchR/reference/AnnIndex.md)
 subclass. The float width is read from the bundle. Bundles are tied to
 the on-disk format version of the underlying Rust crate; a format bump
 means rebuilding.
@@ -22,5 +22,5 @@ load_ann_index(dir)
 ## Value
 
 An
-[AnnIndex](https://gregorlueg.github.io/annsearchR/reference/AnnIndex.md)
+[AnnIndex](https://bixverse.github.io/annsearchR/reference/AnnIndex.md)
 subclass, ready to query.

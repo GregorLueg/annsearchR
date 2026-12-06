@@ -3,6 +3,6 @@
 ### Vignettes
 
 - [Getting started with
-  annsearchR](https://gregorlueg.github.io/annsearchR/articles/annsearchR.md):
+  annsearchR](https://bixverse.github.io/annsearchR/articles/annsearchR.md):
 - [Benchmarks against the R
-  ecosystem](https://gregorlueg.github.io/annsearchR/articles/benchmarks.md):
+  ecosystem](https://bixverse.github.io/annsearchR/articles/benchmarks.md):

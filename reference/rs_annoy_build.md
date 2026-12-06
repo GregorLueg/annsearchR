@@ -1,7 +1,7 @@
 # Build an Annoy index
 
 **\[experimental\]** Use
-[AnnoyIndex](https://gregorlueg.github.io/annsearchR/reference/AnnoyIndex.md)
+[AnnoyIndex](https://bixverse.github.io/annsearchR/reference/AnnoyIndex.md)
 instead.
 
 ## Usage

@@ -5,7 +5,7 @@
 ## Usage
 
 ``` r
-rs_nndescent_query(ptr, data, k, ef_search, sqrt, return_dist, verbose)
+rs_nndescent_query(ptr, data, k, epsilon, sqrt, return_dist, verbose)
 ```
 
 ## Arguments
@@ -22,9 +22,9 @@ rs_nndescent_query(ptr, data, k, ef_search, sqrt, return_dist, verbose)
 
   Integer. Number of neighbours.
 
-- ef_search:
+- epsilon:
 
-  Integer or `NULL`. Beam width at query time.
+  Numeric or `NULL`. Search bound relaxation at query time.
 
 - sqrt:
 

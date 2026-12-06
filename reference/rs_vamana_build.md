@@ -1,7 +1,7 @@
 # Build a Vamana index
 
 **\[experimental\]** Use
-[VamanaIndex](https://gregorlueg.github.io/annsearchR/reference/VamanaIndex.md)
+[VamanaIndex](https://bixverse.github.io/annsearchR/reference/VamanaIndex.md)
 instead.
 
 ## Usage

@@ -17,7 +17,7 @@
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="annsearchR_files/libs/quarto-html/popper.min.js"></script><script src="annsearchR_files/libs/quarto-html/tippy.umd.min.js"></script><link href="annsearchR_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="annsearchR_files/libs/quarto-html/light-border.css" rel="stylesheet">
 <!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Getting started with annsearchR">
-<meta property="og:image" content="https://gregorlueg.github.io/annsearchR/logo.png">
+<meta property="og:image" content="https://bixverse.github.io/annsearchR/logo.png">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">annsearchR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -58,7 +58,7 @@
     <li><button class="dropdown-item" data-bs-theme-value="auto"><span class="fa fa-adjust"></span> Auto</button></li>
   </ul>
 </li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/GregorLueg/annsearchR" aria-label="GitHub"><span class="fa fab fa-github"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/bixverse/annsearchR" aria-label="GitHub"><span class="fa fab fa-github"></span></a></li>
       </ul>
 </div>
 
@@ -70,9 +70,9 @@
       <img src="../logo.png" class="logo" alt=""><h1>Getting started with annsearchR</h1>
 
       <p class="author">Gregor Lueg</p>
-      <p class="date">2026-11-20</p>
+      <p class="date">2026-12-06</p>
 
-      <small class="dont-index">Source: <a href="https://github.com/GregorLueg/annsearchR/blob/main/vignettes/annsearchR.qmd" class="external-link"><code>vignettes/annsearchR.qmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/bixverse/annsearchR/blob/main/vignettes/annsearchR.qmd" class="external-link"><code>vignettes/annsearchR.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
     </div>
 
@@ -81,10 +81,10 @@
 
 
 
-    <p>annsearchR gives R the CPU indices of the Rust crate <a href="https://github.com/GregorLueg/ann-search-rs" class="external-link">ann-search-rs</a>. You build an index once, it lives in Rust memory behind an R6 object, and you query it as often as you like. Thirteen index types share one interface, so swapping HNSW for IVF is a one-word change.</p>
+    <p>annsearchR gives R the CPU indices of the Rust crate <a href="https://github.com/bixverse/ann-search-rs" class="external-link">ann-search-rs</a>. You build an index once, it lives in Rust memory behind an R6 object, and you query it as often as you like. Thirteen index types share one interface, so swapping HNSW for IVF is a one-word change.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://gregorlueg.github.io/annsearchR/">annsearchR</a></span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://bixverse.github.io/annsearchR/">annsearchR</a></span><span class="op">)</span></span></code></pre></div>
 </div>
 <section class="level2"><h2 id="build-and-query">Build and query<a class="anchor" aria-label="anchor" href="#build-and-query"></a>
 </h2>
@@ -140,10 +140,10 @@
 <span>    <span class="va">t</span></span>
 <span>  <span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
-<span><span class="co">#&gt; ef_search =  10   recall 0.847   0.002s</span></span>
-<span><span class="co">#&gt; ef_search =  20   recall 0.937   0.003s</span></span>
-<span><span class="co">#&gt; ef_search =  50   recall 0.986   0.008s</span></span>
-<span><span class="co">#&gt; ef_search = 100   recall 0.995   0.014s</span></span></code></pre></div>
+<span><span class="co">#&gt; ef_search =  10   recall 0.848   0.003s</span></span>
+<span><span class="co">#&gt; ef_search =  20   recall 0.937   0.004s</span></span>
+<span><span class="co">#&gt; ef_search =  50   recall 0.986   0.007s</span></span>
+<span><span class="co">#&gt; ef_search = 100   recall 0.995   0.011s</span></span></code></pre></div>
 </div>
 <p>The knobs per index:</p>
 <table class="table caption-top">
@@ -158,29 +158,33 @@
 </tr>
 <tr class="even">
 <td>
-<code>NNDescentIndex</code>, <code>VamanaIndex</code>, <code>NsgIndex</code>
+<code>VamanaIndex</code>, <code>PipnnIndex</code>, <code>NsgIndex</code>
 </td>
 <td><code>ef_search</code></td>
 </tr>
 <tr class="odd">
+<td><code>NNDescentIndex</code></td>
+<td><code>epsilon</code></td>
+</tr>
+<tr class="even">
 <td><code>RnnDescentIndex</code></td>
 <td>
 <code>ef_search</code>, <code>k_search</code>
 </td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>
 <code>AnnoyIndex</code>, <code>KdTreeIndex</code>, <code>BallTreeIndex</code>
 </td>
 <td><code>search_budget</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>
 <code>IvfIndex</code>, <code>SoarIndex</code>
 </td>
 <td><code>nprobe</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>LshIndex</code></td>
 <td>
 <code>n_probe</code>, <code>max_candidates</code>
@@ -205,6 +209,7 @@
 <span>  lsh <span class="op">=</span> <span class="va">LshIndex</span>,</span>
 <span>  nndescent <span class="op">=</span> <span class="va">NNDescentIndex</span>,</span>
 <span>  vamana <span class="op">=</span> <span class="va">VamanaIndex</span>,</span>
+<span>  pipnn <span class="op">=</span> <span class="va">PipnnIndex</span>,</span>
 <span>  nsg <span class="op">=</span> <span class="va">NsgIndex</span>,</span>
 <span>  rnndescent <span class="op">=</span> <span class="va">RnnDescentIndex</span></span>
 <span><span class="op">)</span></span>
@@ -224,27 +229,28 @@
 <span><span class="op">)</span></span>
 <span><span class="va">comparison</span></span>
 <span><span class="co">#&gt;         index build_s query_s recall</span></span>
-<span><span class="co">#&gt; 1  exhaustive   0.003   0.011  1.000</span></span>
-<span><span class="co">#&gt; 2       kmknn   0.039   0.004  1.000</span></span>
-<span><span class="co">#&gt; 3       annoy   0.033   0.015  1.000</span></span>
-<span><span class="co">#&gt; 4      kdtree   0.061   0.011  0.999</span></span>
-<span><span class="co">#&gt; 5    balltree   0.019   0.003  0.932</span></span>
-<span><span class="co">#&gt; 6        hnsw   0.569   0.006  0.986</span></span>
-<span><span class="co">#&gt; 7         ivf   0.038   0.004  0.986</span></span>
-<span><span class="co">#&gt; 8        soar   0.043   0.006  0.998</span></span>
+<span><span class="co">#&gt; 1  exhaustive   0.003   0.018  1.000</span></span>
+<span><span class="co">#&gt; 2       kmknn   0.093   0.004  1.000</span></span>
+<span><span class="co">#&gt; 3       annoy   0.035   0.013  1.000</span></span>
+<span><span class="co">#&gt; 4      kdtree   0.058   0.011  0.999</span></span>
+<span><span class="co">#&gt; 5    balltree   0.019   0.004  0.932</span></span>
+<span><span class="co">#&gt; 6        hnsw   0.571   0.007  0.986</span></span>
+<span><span class="co">#&gt; 7         ivf   0.092   0.003  0.986</span></span>
+<span><span class="co">#&gt; 8        soar   0.103   0.006  0.998</span></span>
 <span><span class="co">#&gt; 9         lsh   0.011   0.008  0.973</span></span>
-<span><span class="co">#&gt; 10  nndescent   0.305   0.004  0.884</span></span>
-<span><span class="co">#&gt; 11     vamana   1.182   0.016  0.999</span></span>
-<span><span class="co">#&gt; 12        nsg   6.948   0.013  0.999</span></span>
-<span><span class="co">#&gt; 13 rnndescent   0.438   0.012  0.992</span></span></code></pre></div>
+<span><span class="co">#&gt; 10  nndescent   0.281   0.003  0.813</span></span>
+<span><span class="co">#&gt; 11     vamana   0.902   0.011  0.999</span></span>
+<span><span class="co">#&gt; 12      pipnn   0.267   0.008  0.996</span></span>
+<span><span class="co">#&gt; 13        nsg   6.896   0.012  0.999</span></span>
+<span><span class="co">#&gt; 14 rnndescent   0.436   0.016  0.992</span></span></code></pre></div>
 </div>
-<p>These are default settings on small, easy data with two threads, so read the table for the shape of things, not as a benchmark. For that, see the <a href="https://gregorlueg.github.io/annsearchR/articles/benchmarks.html">benchmarks article</a>, which compares annsearchR against RcppHNSW, RcppAnnoy, BiocNeighbors, rnndescent, FNN and RANN at equal recall on Fashion-MNIST and SIFT.</p>
+<p>These are default settings on small, easy data with two threads, so read the table for the shape of things, not as a benchmark. For that, see the <a href="https://bixverse.github.io/annsearchR/articles/benchmarks.html">benchmarks article</a>, which compares annsearchR against RcppHNSW, RcppAnnoy, BiocNeighbors, rnndescent, FNN and RANN at equal recall on Fashion-MNIST and SIFT.</p>
 <p>What each family does:</p>
 <ul>
 <li>
-<strong>Exact:</strong> <code>ExhaustiveIndex</code> scores every point. <code>KmknnIndex</code> prunes whole k-means clusters by the triangle inequality, with the same answers. On Fashion-MNIST and SIFT brute force won, so time both on your data.</li>
+<strong>Exact:</strong> <code>ExhaustiveIndex</code> scores every point. <code>KmknnIndex</code> prunes whole k-means clusters by the triangle inequality, with the same answers. With 10 threads KMKNN won on Fashion-MNIST and SIFT, on one thread the two were level, so time both on your data.</li>
 <li>
-<strong>Graphs:</strong> <code>HnswIndex</code>, <code>VamanaIndex</code>, <code>NsgIndex</code> and <code>RnnDescentIndex</code> build a navigable neighbour graph and walk it. <code>NNDescentIndex</code> builds the kNN graph directly, which makes it the one to use when you want the graph of the data itself (see below). In the benchmarks HNSW had the best recall per query time.</li>
+<strong>Graphs:</strong> <code>HnswIndex</code>, <code>VamanaIndex</code>, <code>PipnnIndex</code>, <code>NsgIndex</code> and <code>RnnDescentIndex</code> build a navigable neighbour graph and walk it. PiPNN skips the beam searches during the build, so it builds 4 to 9x faster than HNSW, for 6 to 33% fewer queries per second. <code>NNDescentIndex</code> builds the kNN graph directly, which makes it the one to use when you want the graph of the data itself (see below). In the benchmarks HNSW and NN-Descent traded the lead on queries per second.</li>
 <li>
 <strong>Partitions:</strong> <code>IvfIndex</code> cuts the space into k-means cells and searches the closest <code>nprobe</code> of them. <code>SoarIndex</code> adds a second cell per point. <code>LshIndex</code> buckets points by random projections.</li>
 <li>
@@ -268,7 +274,7 @@
 <span></span>
 <span><span class="va">truth_self</span> <span class="op">&lt;-</span> <span class="va"><a href="../reference/ExhaustiveIndex.html">ExhaustiveIndex</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span><span class="va">train</span><span class="op">)</span><span class="op">$</span><span class="fu">query_self</span><span class="op">(</span>k <span class="op">=</span> <span class="fl">15L</span><span class="op">)</span><span class="op">$</span><span class="va">idx</span></span>
 <span><span class="fu"><a href="../reference/knn_recall.html">knn_recall</a></span><span class="op">(</span><span class="va">truth_self</span>, <span class="va">graph</span><span class="op">$</span><span class="va">idx</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 0.9994051</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 0.9994291</span></span></code></pre></div>
 </div>
 <p>Only need the graph and never query it? <code><a href="../reference/knn_graph_nndescent.html">knn_graph_nndescent()</a></code> runs the same descent but drops the seeding trees as they go and keeps no index, so less memory sits around at the end. <code>k_graph</code> counts true neighbours, and the sample itself comes on top with <code>include_self = TRUE</code>, so ask for one column more to compare against the exact graph:</p>
 <div class="cell">

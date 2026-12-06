@@ -16,11 +16,11 @@ and Dong et al. (2011)
 
 Useful links:
 
-- <https://gregorlueg.github.io/annsearchR/>
+- <https://bixverse.github.io/annsearchR/>
 
-- <https://github.com/GregorLueg/annsearchR>
+- <https://github.com/bixverse/annsearchR>
 
-- Report bugs at <https://github.com/GregorLueg/annsearchR/issues>
+- Report bugs at <https://github.com/bixverse/annsearchR/issues>
 
 ## Author
 

@@ -9,7 +9,7 @@ the data itself (UMAP, clustering)? $extract_knn() hands back the
 converged graph without any search, far cheaper than $query_self(). It
 reads the full kNN graph: diversify_prob only prunes the graph that
 queries walk. Only need the graph and never query? knn_graph_nndescent()
-builds it without keeping an index around."><meta property="og:image" content="https://gregorlueg.github.io/annsearchR/logo.png"></head><body>
+builds it without keeping an index around."><meta property="og:image" content="https://bixverse.github.io/annsearchR/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -17,7 +17,7 @@ builds it without keeping an index around."><meta property="og:image" content="h
 
     <a class="navbar-brand me-2" href="../index.html">annsearchR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -40,7 +40,7 @@ builds it without keeping an index around."><meta property="og:image" content="h
     <li><button class="dropdown-item" data-bs-theme-value="dark"><span class="fa fa-moon"></span> Dark</button></li>
     <li><button class="dropdown-item" data-bs-theme-value="auto"><span class="fa fa-adjust"></span> Auto</button></li>
   </ul></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/GregorLueg/annsearchR" aria-label="GitHub"><span class="fa fab fa-github"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/bixverse/annsearchR" aria-label="GitHub"><span class="fa fab fa-github"></span></a></li>
       </ul></div>
 
 
@@ -49,7 +49,7 @@ builds it without keeping an index around."><meta property="og:image" content="h
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>NN-Descent index</h1>
-      <small class="dont-index">Source: <a href="https://github.com/GregorLueg/annsearchR/blob/main/R/indices_graph.R" class="external-link"><code>R/indices_graph.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/bixverse/annsearchR/blob/main/R/indices_graph.R" class="external-link"><code>R/indices_graph.R</code></a></small>
       <div class="d-none name"><code>NNDescentIndex.Rd</code></div>
     </div>
 
@@ -76,8 +76,8 @@ International Conference on World Wide Web</em>, 577-586.
     </div>
     <div class="section level2">
     <h2 id="active-bindings">Active bindings<a class="anchor" aria-label="anchor" href="#active-bindings"></a></h2>
-    <p></p><div class="r6-active-bindings"><dl><dt><code>ef_search</code></dt>
-<dd><p>Integer or <code>NULL</code>. Beam width at query time.</p></dd>
+    <p></p><div class="r6-active-bindings"><dl><dt><code>epsilon</code></dt>
+<dd><p>Numeric or <code>NULL</code>. Search bound relaxation at query time.</p></dd>
 
 
     <dt><code>k_graph</code></dt>
@@ -111,7 +111,7 @@ International Conference on World Wide Web</em>, 577-586.
 <span>  max_iter <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  max_candidates <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  n_trees <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  ef_search <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  epsilon <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  seed <span class="op">=</span> <span class="fl">42L</span>,</span>
 <span>  precision <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"float"</span>, <span class="st">"double"</span><span class="op">)</span>,</span>
 <span>  .verbose <span class="op">=</span> <span class="cn">FALSE</span></span>
@@ -149,9 +149,11 @@ local join. <code>NULL</code> uses <code>min(k_graph, 60)</code>.</p></dd>
 <dd><p>Integer or <code>NULL</code>. Random projection trees for the seed
 graph. <code>NULL</code> uses <code>min(5 + round(sqrt(n) / 20), 64)</code>.</p></dd>
 
-      <dt><code>ef_search</code></dt>
-<dd><p>Integer or <code>NULL</code>. Beam width at query time. <code>NULL</code>
-uses <code>clamp(2 * k, 50, 200)</code>. Can be changed after the build.</p></dd>
+      <dt><code>epsilon</code></dt>
+<dd><p>Numeric or <code>NULL</code>. Search bound relaxation at query time:
+the walk stops once no candidate lies within the current kth distance
+relaxed by <code>epsilon</code>. Higher gives more recall, slower queries. <code>NULL</code>
+uses 0.2. Can be changed after the build.</p></dd>
 
       <dt><code>seed</code></dt>
 <dd><p>Integer. Fixes the seed graph and the sampling.</p></dd>

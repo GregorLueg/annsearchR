@@ -1,51 +1,51 @@
 # annsearchR
 
-[![r_package](https://img.shields.io/github/r-package/v/GregorLueg/annsearchR?label=R_package&color=orange)](https://github.com/GregorLueg/annsearchR/blob/main/DESCRIPTION)
+[![r_package](https://img.shields.io/github/r-package/v/bixverse/annsearchR?label=R_package&color=orange)](https://github.com/bixverse/annsearchR/blob/main/DESCRIPTION)
 [![CRAN
 status](https://www.r-pkg.org/badges/version/annsearchR)](https://CRAN.R-project.org/package=annsearchR)
 [![annsearchR status
-badge](https://gregorlueg.r-universe.dev/annsearchR/badges/version)](https://gregorlueg.r-universe.dev/annsearchR)
-[![CI](https://github.com/GregorLueg/annsearchR/actions/workflows/R-cmd-check.yml/badge.svg)](https://github.com/GregorLueg/annsearchR/actions/workflows/R-cmd-check.yml)
+badge](https://bixverse.r-universe.dev/annsearchR/badges/version)](https://bixverse.r-universe.dev/annsearchR)
+[![CI](https://github.com/bixverse/annsearchR/actions/workflows/R-cmd-check.yml/badge.svg)](https://github.com/bixverse/annsearchR/actions/workflows/R-cmd-check.yml)
 [![License:
 MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![pkgdown](https://img.shields.io/badge/pkgdown-website-1b5e9f?logo=github)](https://gregorlueg.github.io/annsearchR/)
+[![pkgdown](https://img.shields.io/badge/pkgdown-website-1b5e9f?logo=github)](https://bixverse.github.io/annsearchR/)
 [![extendr](https://img.shields.io/badge/extendr-%5E0.9.0-276DC2)](https://extendr.rs/extendr/extendr_api/)
 
 **Rust-accelerated** exact and approximate nearest neighbour search for
 R. Build an index once, keep it in memory behind an R6 object and query
 it as often as you like. The backbone is the Rust crate
-[ann-search-rs](https://github.com/GregorLueg/ann-search-rs).
+[ann-search-rs](https://github.com/bixverse/ann-search-rs).
 
 ## Overview
 
 ### Indices
 
-Thirteen CPU indices, all behind the same `$new()` / `$predict()`
+Fourteen CPU indices, all behind the same `$new()` / `$predict()`
 interface:
 
 - **Exact:** brute force (SIMD and GEMM with Apple Accelerate on macOS)
   and kMkNN
 - **Trees:** Annoy, k-d forest and ball tree
 - **Partitions:** IVF, SOAR and LSH
-- **Graphs:** HNSW, NN-Descent, Vamana, NSG and RNN-Descent
+- **Graphs:** HNSW, NN-Descent, Vamana, PiPNN, NSG and RNN-Descent
 
 Euclidean, squared Euclidean, cosine and Manhattan distances, f32 or f64
 storage, multi-threaded via Rayon. Indices can be saved to disk and
 loaded back, and `$query_self()` gives you the kNN graph of the indexed
 data itself. Need only that graph?
-[`knn_graph_nndescent()`](https://gregorlueg.github.io/annsearchR/reference/knn_graph_nndescent.md)
+[`knn_graph_nndescent()`](https://bixverse.github.io/annsearchR/reference/knn_graph_nndescent.md)
 builds it directly, without keeping an index.
 
 ### Speed
 
 At equal recall on the [ann-benchmarks](https://ann-benchmarks.com)
 datasets, annsearchR’s HNSW runs about 2x the queries per second of
-RcppHNSW with 10 threads and 3.7 to 4.2x on one thread. NN-Descent is
-4.3 to 18x faster than rnndescent and Annoy 1.5 to 3.5x faster than
+RcppHNSW with 10 threads and 3.8 to 4.2x on one thread. NN-Descent is 6
+to 63x faster than rnndescent and Annoy 1.5 to 3.7x faster than
 RcppAnnoy. The full comparison against RcppHNSW, RcppAnnoy,
 BiocNeighbors, rnndescent, FNN and RANN on Fashion-MNIST and SIFT-128 is
 in the [benchmarks
-article](https://gregorlueg.github.io/annsearchR/articles/benchmarks.html).
+article](https://bixverse.github.io/annsearchR/articles/benchmarks.html).
 
 ## Installation
 
@@ -62,7 +62,7 @@ newer (see below).
 
 ### r-universe
 
-[r-universe.dev](https://gregorlueg.r-universe.dev/annsearchR) builds
+[r-universe.dev](https://bixverse.r-universe.dev/annsearchR) builds
 every commit to main as a pre-compiled binary, so you get fixes before
 they hit CRAN.
 
@@ -70,7 +70,7 @@ they hit CRAN.
 
 install.packages(
   'annsearchR',
-  repos = c('https://gregorlueg.r-universe.dev', 'https://cloud.r-project.org')
+  repos = c('https://bixverse.r-universe.dev', 'https://cloud.r-project.org')
 )
 ```
 
@@ -94,7 +94,7 @@ then:
 
 ``` r
 
-remotes::install_github("GregorLueg/annsearchR")
+remotes::install_github("bixverse/annsearchR")
 ```
 
 ## How to use the package … ?
@@ -109,9 +109,9 @@ res <- hnsw$predict(dat[1:500, ], k = 10L)
 ```
 
 For everything else, please check out the
-[website](https://gregorlueg.github.io/annsearchR/index.html) and the
+[website](https://bixverse.github.io/annsearchR/index.html) and the
 [getting started
-vignette](https://gregorlueg.github.io/annsearchR/articles/annsearchR.html).
+vignette](https://bixverse.github.io/annsearchR/articles/annsearchR.html).
 
 ## License
 
@@ -135,3 +135,8 @@ IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
 CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
 TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+------------------------------------------------------------------------
+
+[![Part of
+bixverse](https://raw.githubusercontent.com/bixverse/.github/main/profile/assets/bixverse-light.png)](https://github.com/bixverse)

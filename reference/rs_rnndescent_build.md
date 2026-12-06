@@ -1,7 +1,7 @@
 # Build a relative NN-Descent index
 
 **\[experimental\]** Use
-[RnnDescentIndex](https://gregorlueg.github.io/annsearchR/reference/RnnDescentIndex.md)
+[RnnDescentIndex](https://bixverse.github.io/annsearchR/reference/RnnDescentIndex.md)
 instead.
 
 ## Usage

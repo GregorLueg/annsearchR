@@ -1,7 +1,7 @@
 # Build a kMkNN index
 
 **\[experimental\]** Use
-[KmknnIndex](https://gregorlueg.github.io/annsearchR/reference/KmknnIndex.md)
+[KmknnIndex](https://bixverse.github.io/annsearchR/reference/KmknnIndex.md)
 instead.
 
 ## Usage

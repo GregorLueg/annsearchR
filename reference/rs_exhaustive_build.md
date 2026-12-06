@@ -1,7 +1,7 @@
 # Build an exhaustive index
 
 **\[experimental\]** Use
-[ExhaustiveIndex](https://gregorlueg.github.io/annsearchR/reference/ExhaustiveIndex.md)
+[ExhaustiveIndex](https://bixverse.github.io/annsearchR/reference/ExhaustiveIndex.md)
 instead.
 
 ## Usage

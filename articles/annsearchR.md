@@ -1,10 +1,10 @@
 # Getting started with annsearchR
 
 annsearchR gives R the CPU indices of the Rust crate
-[ann-search-rs](https://github.com/GregorLueg/ann-search-rs). You build
-an index once, it lives in Rust memory behind an R6 object, and you
-query it as often as you like. Thirteen index types share one interface,
-so swapping HNSW for IVF is a one-word change.
+[ann-search-rs](https://github.com/bixverse/ann-search-rs). You build an
+index once, it lives in Rust memory behind an R6 object, and you query
+it as often as you like. Thirteen index types share one interface, so
+swapping HNSW for IVF is a one-word change.
 
 ``` r
 
@@ -14,7 +14,7 @@ library(annsearchR)
 ## Build and query
 
 We need some data.
-[`generate_clustered_data()`](https://gregorlueg.github.io/annsearchR/reference/generate_clustered_data.md)
+[`generate_clustered_data()`](https://bixverse.github.io/annsearchR/reference/generate_clustered_data.md)
 is the same Gaussian cluster generator the Rust crate uses for its own
 benchmarks. We hold back a few rows as queries.
 
@@ -59,7 +59,7 @@ identical(predict(hnsw, query, k = 10L), res)
 
 Approximate means approximate. `ExhaustiveIndex` compares every query to
 every point, so it gives the exact answer, and
-[`knn_recall()`](https://gregorlueg.github.io/annsearchR/reference/knn_recall.md)
+[`knn_recall()`](https://bixverse.github.io/annsearchR/reference/knn_recall.md)
 tells you what fraction of the true neighbours the approximate index
 found.
 
@@ -93,10 +93,10 @@ for (ef in c(10L, 20L, 50L, 100L)) {
     t
   ))
 }
-#> ef_search =  10   recall 0.847   0.002s
-#> ef_search =  20   recall 0.937   0.003s
-#> ef_search =  50   recall 0.986   0.008s
-#> ef_search = 100   recall 0.995   0.014s
+#> ef_search =  10   recall 0.848   0.003s
+#> ef_search =  20   recall 0.937   0.004s
+#> ef_search =  50   recall 0.986   0.007s
+#> ef_search = 100   recall 0.995   0.011s
 ```
 
 The knobs per index:
@@ -104,7 +104,8 @@ The knobs per index:
 | Index                                        | Knob(s)                     |
 |----------------------------------------------|-----------------------------|
 | `HnswIndex`                                  | `ef_search`                 |
-| `NNDescentIndex`, `VamanaIndex`, `NsgIndex`  | `ef_search`                 |
+| `VamanaIndex`, `PipnnIndex`, `NsgIndex`      | `ef_search`                 |
+| `NNDescentIndex`                             | `epsilon`                   |
 | `RnnDescentIndex`                            | `ef_search`, `k_search`     |
 | `AnnoyIndex`, `KdTreeIndex`, `BallTreeIndex` | `search_budget`             |
 | `IvfIndex`, `SoarIndex`                      | `nprobe`                    |
@@ -130,6 +131,7 @@ indices <- list(
   lsh = LshIndex,
   nndescent = NNDescentIndex,
   vamana = VamanaIndex,
+  pipnn = PipnnIndex,
   nsg = NsgIndex,
   rnndescent = RnnDescentIndex
 )
@@ -149,25 +151,26 @@ comparison <- do.call(
 )
 comparison
 #>         index build_s query_s recall
-#> 1  exhaustive   0.003   0.011  1.000
-#> 2       kmknn   0.039   0.004  1.000
-#> 3       annoy   0.033   0.015  1.000
-#> 4      kdtree   0.061   0.011  0.999
-#> 5    balltree   0.019   0.003  0.932
-#> 6        hnsw   0.569   0.006  0.986
-#> 7         ivf   0.038   0.004  0.986
-#> 8        soar   0.043   0.006  0.998
+#> 1  exhaustive   0.003   0.018  1.000
+#> 2       kmknn   0.093   0.004  1.000
+#> 3       annoy   0.035   0.013  1.000
+#> 4      kdtree   0.058   0.011  0.999
+#> 5    balltree   0.019   0.004  0.932
+#> 6        hnsw   0.571   0.007  0.986
+#> 7         ivf   0.092   0.003  0.986
+#> 8        soar   0.103   0.006  0.998
 #> 9         lsh   0.011   0.008  0.973
-#> 10  nndescent   0.305   0.004  0.884
-#> 11     vamana   1.182   0.016  0.999
-#> 12        nsg   6.948   0.013  0.999
-#> 13 rnndescent   0.438   0.012  0.992
+#> 10  nndescent   0.281   0.003  0.813
+#> 11     vamana   0.902   0.011  0.999
+#> 12      pipnn   0.267   0.008  0.996
+#> 13        nsg   6.896   0.012  0.999
+#> 14 rnndescent   0.436   0.016  0.992
 ```
 
 These are default settings on small, easy data with two threads, so read
 the table for the shape of things, not as a benchmark. For that, see the
 [benchmarks
-article](https://gregorlueg.github.io/annsearchR/articles/benchmarks.html),
+article](https://bixverse.github.io/annsearchR/articles/benchmarks.html),
 which compares annsearchR against RcppHNSW, RcppAnnoy, BiocNeighbors,
 rnndescent, FNN and RANN at equal recall on Fashion-MNIST and SIFT.
 
@@ -175,13 +178,15 @@ What each family does:
 
 - **Exact:** `ExhaustiveIndex` scores every point. `KmknnIndex` prunes
   whole k-means clusters by the triangle inequality, with the same
-  answers. On Fashion-MNIST and SIFT brute force won, so time both on
-  your data.
-- **Graphs:** `HnswIndex`, `VamanaIndex`, `NsgIndex` and
-  `RnnDescentIndex` build a navigable neighbour graph and walk it.
-  `NNDescentIndex` builds the kNN graph directly, which makes it the one
-  to use when you want the graph of the data itself (see below). In the
-  benchmarks HNSW had the best recall per query time.
+  answers. With 10 threads KMKNN won on Fashion-MNIST and SIFT, on one
+  thread the two were level, so time both on your data.
+- **Graphs:** `HnswIndex`, `VamanaIndex`, `PipnnIndex`, `NsgIndex` and
+  `RnnDescentIndex` build a navigable neighbour graph and walk it. PiPNN
+  skips the beam searches during the build, so it builds 4 to 9x faster
+  than HNSW, for 6 to 33% fewer queries per second. `NNDescentIndex`
+  builds the kNN graph directly, which makes it the one to use when you
+  want the graph of the data itself (see below). In the benchmarks HNSW
+  and NN-Descent traded the lead on queries per second.
 - **Partitions:** `IvfIndex` cuts the space into k-means cells and
   searches the closest `nprobe` of them. `SoarIndex` adds a second cell
   per point. `LshIndex` buckets points by random projections.
@@ -215,11 +220,11 @@ graph <- nnd$extract_knn()
 
 truth_self <- ExhaustiveIndex$new(train)$query_self(k = 15L)$idx
 knn_recall(truth_self, graph$idx)
-#> [1] 0.9994051
+#> [1] 0.9994291
 ```
 
 Only need the graph and never query it?
-[`knn_graph_nndescent()`](https://gregorlueg.github.io/annsearchR/reference/knn_graph_nndescent.md)
+[`knn_graph_nndescent()`](https://bixverse.github.io/annsearchR/reference/knn_graph_nndescent.md)
 runs the same descent but drops the seeding trees as they go and keeps
 no index, so less memory sits around at the end. `k_graph` counts true
 neighbours, and the sample itself comes on top with
@@ -260,7 +265,7 @@ hnsw64$precision
 ## Threads
 
 Builds and queries are parallel over all cores by default.
-[`ann_set_threads()`](https://gregorlueg.github.io/annsearchR/reference/ann_set_threads.md)
+[`ann_set_threads()`](https://bixverse.github.io/annsearchR/reference/ann_set_threads.md)
 installs a dedicated pool and can be called as often as you like:
 
 ``` r
@@ -291,7 +296,7 @@ restored$predict(query, k = 10L)
 ```
 
 Use `$save()` and
-[`load_ann_index()`](https://gregorlueg.github.io/annsearchR/reference/load_ann_index.md)
+[`load_ann_index()`](https://bixverse.github.io/annsearchR/reference/load_ann_index.md)
 instead. The search knobs and metric travel with the index:
 
 ``` r

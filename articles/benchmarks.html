@@ -17,7 +17,7 @@
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="benchmarks_files/libs/quarto-html/popper.min.js"></script><script src="benchmarks_files/libs/quarto-html/tippy.umd.min.js"></script><link href="benchmarks_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="benchmarks_files/libs/quarto-html/light-border.css" rel="stylesheet">
 <!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Benchmarks against the R ecosystem">
-<meta property="og:image" content="https://gregorlueg.github.io/annsearchR/logo.png">
+<meta property="og:image" content="https://bixverse.github.io/annsearchR/logo.png">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">annsearchR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -58,7 +58,7 @@
     <li><button class="dropdown-item" data-bs-theme-value="auto"><span class="fa fa-adjust"></span> Auto</button></li>
   </ul>
 </li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/GregorLueg/annsearchR" aria-label="GitHub"><span class="fa fab fa-github"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/bixverse/annsearchR" aria-label="GitHub"><span class="fa fab fa-github"></span></a></li>
       </ul>
 </div>
 
@@ -70,9 +70,9 @@
       <img src="../logo.png" class="logo" alt=""><h1>Benchmarks against the R ecosystem</h1>
 
       <p class="author">Gregor Lueg</p>
-      <p class="date">2026-11-20</p>
+      <p class="date">2026-12-06</p>
 
-      <small class="dont-index">Source: <a href="https://github.com/GregorLueg/annsearchR/blob/main/vignettes/articles/benchmarks.qmd" class="external-link"><code>vignettes/articles/benchmarks.qmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/bixverse/annsearchR/blob/main/vignettes/articles/benchmarks.qmd" class="external-link"><code>vignettes/articles/benchmarks.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
     </div>
 
@@ -82,8 +82,8 @@
 
 
     <p>How does annsearchR stack up against the nearest neighbour packages R users actually reach for? We ran the <a href="https://ann-benchmarks.com" class="external-link">ann-benchmarks</a> protocol on two of its standard datasets, plus single cell PCA data, and compared every library at <strong>equal recall</strong>, not at equal settings. Two libraries with the same <code>ef_search</code> can land at different recall, so “faster at the same parameters” says little. Instead each library builds once, its search-time knob is swept, and we read off the best queries per second (QPS) it reaches at recall@10 of 0.90, 0.95 and 0.99.</p>
-<p>These are numbers from one machine on one day with annsearchR 0.3.0 (ann-search-rs 0.13.1), frozen here rather than rebuilt with the package. Everything needed to rerun them is in</p>
-<p><a href="https://github.com/GregorLueg/annsearchR/tree/main/inst/benchmarks" class="external-link"><code>inst/benchmarks/</code></a>.</p>
+<p>These are numbers from one machine on one day with annsearchR 0.4.0 (ann-search-rs 0.14.0), frozen here rather than rebuilt with the package. Everything needed to rerun them is in</p>
+<p><a href="https://github.com/bixverse/annsearchR/tree/main/inst/benchmarks" class="external-link"><code>inst/benchmarks/</code></a>.</p>
 <section class="level2"><h2 id="setup">Setup<a class="anchor" aria-label="anchor" href="#setup"></a>
 </h2>
 <ul>
@@ -92,13 +92,13 @@
 <li>
 <strong>Datasets:</strong> <a href="https://github.com/zalandoresearch/fashion-mnist" class="external-link">Fashion-MNIST</a>, 60,000 x 784 (28 x 28 greyscale product photos), and SIFT-128, 1,000,000 x 128 (local image descriptors). Both use 10,000 held-out queries, k = 10, Euclidean distance and the ground truth that ships with the HDF5 files.</li>
 <li>
-<strong>Matched build parameters:</strong> HNSW at M = 16 and ef_construction = 200; Annoy at 50 trees; NN-Descent graphs of degree 30.</li>
+<strong>Matched build parameters:</strong> HNSW at M = 16 and ef_construction = 200; Annoy at 50 trees; NN-Descent graphs of degree 30. PiPNN at the crate defaults (out-degree 32).</li>
 <li>
-<strong>Swept at query time:</strong> HNSW and NN-Descent <code>ef_search</code> from 10 to 640; Annoy <code>search_k</code> from 500 to 50,000; IVF <code>nprobe</code> from 2 to 128; rnndescent’s <code>epsilon</code> from 0 to 0.3.</li>
+<strong>Swept at query time:</strong> HNSW and PiPNN <code>ef_search</code> from 10 to 640; Annoy <code>search_k</code> from 500 to 50,000; IVF <code>nprobe</code> from 2 to 128; both NN-Descent libraries <code>epsilon</code> from 0 to 1 (0 to 0.3 on Fashion-MNIST, 0 to 0.5 on Tahoe 1M, which already reach recall 0.99 there).</li>
 <li>
 <strong>Libraries:</strong> annsearchR (Rust, via ann-search-rs), RcppHNSW (hnswlib), RcppAnnoy (Spotify’s Annoy), BiocNeighbors (KMKNN, plus hnswlib and Annoy), rnndescent (NN-Descent), FNN and RANN (exact kd-trees).</li>
 </ul>
-<p>Each point is a single timed run over all 10,000 queries. Two repeat runs of the Fashion-MNIST sweep agreed within about 5% for most points, but one rnndescent point moved 1.5x between runs, so read small gaps as ties.</p>
+<p>Each point is a single timed run over all 10,000 queries. Two repeat runs of the Fashion-MNIST sweep agreed within about 5% for most points, but one rnndescent point moved 1.5x between runs. Two SIFT runs put HNSW and IVF within 10% of each other and PiPNN within 16%. Read gaps that small as ties.</p>
 </section><section class="level2"><h2 id="results">Results<a class="anchor" aria-label="anchor" href="#results"></a>
 </h2>
 <p>Each panel is one algorithm family. Up and to the right is better. The dashed line is annsearchR’s exact brute-force search: an approximate index below it isn’t worth building on that data.</p>
@@ -122,99 +122,107 @@
 <td>hnsw</td>
 <td><strong>annsearchR</strong></td>
 <td style="text-align: right;">3.6</td>
-<td style="text-align: right;">87,719</td>
-<td style="text-align: right;">62,893</td>
-<td style="text-align: right;">42,017</td>
+<td style="text-align: right;">88,496</td>
+<td style="text-align: right;">64,516</td>
+<td style="text-align: right;">43,290</td>
 </tr>
 <tr class="even">
 <td>hnsw</td>
 <td>RcppHNSW</td>
-<td style="text-align: right;">8.6</td>
-<td style="text-align: right;">39,216</td>
-<td style="text-align: right;">28,409</td>
-<td style="text-align: right;">20,080</td>
+<td style="text-align: right;">8.7</td>
+<td style="text-align: right;">42,017</td>
+<td style="text-align: right;">30,120</td>
+<td style="text-align: right;">19,724</td>
 </tr>
 <tr class="odd">
 <td>hnsw</td>
 <td>BiocNeighbors</td>
-<td style="text-align: right;">67.6</td>
-<td style="text-align: right;">13,089</td>
-<td style="text-align: right;">13,089</td>
-<td style="text-align: right;">13,089</td>
+<td style="text-align: right;">67.3</td>
+<td style="text-align: right;">13,605</td>
+<td style="text-align: right;">13,605</td>
+<td style="text-align: right;">13,605</td>
 </tr>
 <tr class="even">
 <td>nndescent</td>
 <td><strong>annsearchR</strong></td>
-<td style="text-align: right;">2.3</td>
-<td style="text-align: right;">68,027</td>
-<td style="text-align: right;">68,027</td>
-<td style="text-align: right;">27,174</td>
+<td style="text-align: right;">1.9</td>
+<td style="text-align: right;">99,010</td>
+<td style="text-align: right;">82,645</td>
+<td style="text-align: right;">34,483</td>
 </tr>
 <tr class="odd">
 <td>nndescent</td>
 <td>rnndescent</td>
-<td style="text-align: right;">16.3</td>
-<td style="text-align: right;">15,873</td>
-<td style="text-align: right;">14,388</td>
-<td style="text-align: right;">12,063</td>
+<td style="text-align: right;">14.7</td>
+<td style="text-align: right;">16,103</td>
+<td style="text-align: right;">14,948</td>
+<td style="text-align: right;">11,403</td>
 </tr>
 <tr class="even">
+<td>pipnn</td>
+<td><strong>annsearchR</strong></td>
+<td style="text-align: right;">0.6</td>
+<td style="text-align: right;">75,188</td>
+<td style="text-align: right;">54,348</td>
+<td style="text-align: right;">40,650</td>
+</tr>
+<tr class="odd">
 <td>ivf</td>
 <td><strong>annsearchR</strong></td>
 <td style="text-align: right;">0.4</td>
-<td style="text-align: right;">99,010</td>
-<td style="text-align: right;">99,010</td>
+<td style="text-align: right;">117,647</td>
+<td style="text-align: right;">117,647</td>
 <td style="text-align: right;">99,010</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>annoy</td>
 <td><strong>annsearchR</strong></td>
 <td style="text-align: right;">1.7</td>
-<td style="text-align: right;">21,368</td>
-<td style="text-align: right;">21,368</td>
-<td style="text-align: right;">10,811</td>
+<td style="text-align: right;">22,272</td>
+<td style="text-align: right;">22,272</td>
+<td style="text-align: right;">11,148</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>annoy</td>
 <td>RcppAnnoy (threaded)</td>
-<td style="text-align: right;">16.6</td>
-<td style="text-align: right;">11,074</td>
-<td style="text-align: right;">6,083</td>
-<td style="text-align: right;">3,440</td>
-</tr>
-<tr class="odd">
-<td>annoy</td>
-<td>BiocNeighbors</td>
-<td style="text-align: right;">16.1</td>
-<td style="text-align: right;">4,737</td>
-<td style="text-align: right;">4,737</td>
-<td style="text-align: right;">n/a</td>
+<td style="text-align: right;">16.3</td>
+<td style="text-align: right;">11,534</td>
+<td style="text-align: right;">5,974</td>
+<td style="text-align: right;">3,453</td>
 </tr>
 <tr class="even">
-<td>exhaustive</td>
-<td><strong>annsearchR</strong></td>
-<td style="text-align: right;">0.1</td>
-<td style="text-align: right;">17,036</td>
-<td style="text-align: right;">17,036</td>
-<td style="text-align: right;">17,036</td>
+<td>annoy</td>
+<td>BiocNeighbors</td>
+<td style="text-align: right;">15.7</td>
+<td style="text-align: right;">4,885</td>
+<td style="text-align: right;">4,885</td>
+<td style="text-align: right;">n/a</td>
 </tr>
 <tr class="odd">
+<td>exhaustive</td>
+<td><strong>annsearchR</strong></td>
+<td style="text-align: right;">0.2</td>
+<td style="text-align: right;">16,807</td>
+<td style="text-align: right;">16,807</td>
+<td style="text-align: right;">16,807</td>
+</tr>
+<tr class="even">
 <td>kmknn</td>
 <td><strong>annsearchR</strong></td>
 <td style="text-align: right;">0.4</td>
-<td style="text-align: right;">25,000</td>
-<td style="text-align: right;">25,000</td>
-<td style="text-align: right;">25,000</td>
-</tr>
-<tr class="even">
-<td>kmknn</td>
-<td>BiocNeighbors</td>
-<td style="text-align: right;">116.0</td>
-<td style="text-align: right;">759</td>
-<td style="text-align: right;">759</td>
-<td style="text-align: right;">759</td>
+<td style="text-align: right;">24,691</td>
+<td style="text-align: right;">24,691</td>
+<td style="text-align: right;">24,691</td>
 </tr>
 <tr class="odd">
+<td>kmknn</td>
+<td>BiocNeighbors</td>
+<td style="text-align: right;">116.1</td>
+<td style="text-align: right;">785</td>
+<td style="text-align: right;">785</td>
+<td style="text-align: right;">785</td>
+</tr>
+<tr class="even">
 <td>kd_tree</td>
 <td>RANN</td>
 <td style="text-align: right;">-</td>
@@ -222,7 +230,7 @@
 <td style="text-align: right;">30</td>
 <td style="text-align: right;">30</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>kd_tree</td>
 <td>FNN</td>
 <td style="text-align: right;">-</td>
@@ -250,100 +258,108 @@
 <tr class="odd">
 <td>hnsw</td>
 <td><strong>annsearchR</strong></td>
-<td style="text-align: right;">44.1</td>
-<td style="text-align: right;">77,519</td>
-<td style="text-align: right;">43,290</td>
-<td style="text-align: right;">26,810</td>
+<td style="text-align: right;">44.7</td>
+<td style="text-align: right;">80,000</td>
+<td style="text-align: right;">46,948</td>
+<td style="text-align: right;">26,247</td>
 </tr>
 <tr class="even">
 <td>hnsw</td>
 <td>RcppHNSW</td>
-<td style="text-align: right;">84.9</td>
-<td style="text-align: right;">38,911</td>
-<td style="text-align: right;">22,523</td>
-<td style="text-align: right;">13,055</td>
+<td style="text-align: right;">84.3</td>
+<td style="text-align: right;">39,526</td>
+<td style="text-align: right;">23,981</td>
+<td style="text-align: right;">13,141</td>
 </tr>
 <tr class="odd">
 <td>hnsw</td>
 <td>BiocNeighbors</td>
-<td style="text-align: right;">572.6</td>
-<td style="text-align: right;">22,026</td>
-<td style="text-align: right;">22,026</td>
+<td style="text-align: right;">558.0</td>
+<td style="text-align: right;">24,390</td>
+<td style="text-align: right;">24,390</td>
 <td style="text-align: right;">n/a</td>
 </tr>
 <tr class="even">
 <td>nndescent</td>
 <td><strong>annsearchR</strong></td>
-<td style="text-align: right;">20.8</td>
-<td style="text-align: right;">43,103</td>
-<td style="text-align: right;">23,641</td>
-<td style="text-align: right;">7,508</td>
+<td style="text-align: right;">17.8</td>
+<td style="text-align: right;">108,696</td>
+<td style="text-align: right;">53,763</td>
+<td style="text-align: right;">13,812</td>
 </tr>
 <tr class="odd">
 <td>nndescent</td>
 <td>rnndescent</td>
-<td style="text-align: right;">188.8</td>
-<td style="text-align: right;">2,338</td>
-<td style="text-align: right;">2,338</td>
-<td style="text-align: right;">2,087</td>
+<td style="text-align: right;">197.9</td>
+<td style="text-align: right;">1,715</td>
+<td style="text-align: right;">1,511</td>
+<td style="text-align: right;">1,511</td>
 </tr>
 <tr class="even">
+<td>pipnn</td>
+<td><strong>annsearchR</strong></td>
+<td style="text-align: right;">5.2</td>
+<td style="text-align: right;">65,789</td>
+<td style="text-align: right;">40,161</td>
+<td style="text-align: right;">21,834</td>
+</tr>
+<tr class="odd">
 <td>ivf</td>
 <td><strong>annsearchR</strong></td>
-<td style="text-align: right;">1.1</td>
-<td style="text-align: right;">68,966</td>
-<td style="text-align: right;">54,348</td>
-<td style="text-align: right;">36,232</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">79,365</td>
+<td style="text-align: right;">68,027</td>
+<td style="text-align: right;">52,356</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>annoy</td>
 <td><strong>annsearchR</strong></td>
-<td style="text-align: right;">7.2</td>
-<td style="text-align: right;">12,005</td>
-<td style="text-align: right;">6,887</td>
-<td style="text-align: right;">2,778</td>
-</tr>
-<tr class="even">
-<td>annoy</td>
-<td>BiocNeighbors</td>
-<td style="text-align: right;">82.9</td>
-<td style="text-align: right;">7,911</td>
-<td style="text-align: right;">n/a</td>
-<td style="text-align: right;">n/a</td>
+<td style="text-align: right;">6.9</td>
+<td style="text-align: right;">12,500</td>
+<td style="text-align: right;">7,163</td>
+<td style="text-align: right;">3,427</td>
 </tr>
 <tr class="odd">
 <td>annoy</td>
-<td>RcppAnnoy (threaded)</td>
-<td style="text-align: right;">87.4</td>
-<td style="text-align: right;">7,342</td>
-<td style="text-align: right;">4,543</td>
-<td style="text-align: right;">1,400</td>
+<td>BiocNeighbors</td>
+<td style="text-align: right;">78.7</td>
+<td style="text-align: right;">8,711</td>
+<td style="text-align: right;">n/a</td>
+<td style="text-align: right;">n/a</td>
 </tr>
 <tr class="even">
+<td>annoy</td>
+<td>RcppAnnoy (threaded)</td>
+<td style="text-align: right;">83.2</td>
+<td style="text-align: right;">7,570</td>
+<td style="text-align: right;">4,787</td>
+<td style="text-align: right;">1,436</td>
+</tr>
+<tr class="odd">
 <td>exhaustive</td>
 <td><strong>annsearchR</strong></td>
 <td style="text-align: right;">0.4</td>
-<td style="text-align: right;">3,369</td>
-<td style="text-align: right;">3,369</td>
-<td style="text-align: right;">3,369</td>
-</tr>
-<tr class="odd">
-<td>kmknn</td>
-<td><strong>annsearchR</strong></td>
-<td style="text-align: right;">1.4</td>
-<td style="text-align: right;">7,231</td>
-<td style="text-align: right;">7,231</td>
-<td style="text-align: right;">7,231</td>
+<td style="text-align: right;">3,510</td>
+<td style="text-align: right;">3,510</td>
+<td style="text-align: right;">3,510</td>
 </tr>
 <tr class="even">
 <td>kmknn</td>
+<td><strong>annsearchR</strong></td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">9,950</td>
+<td style="text-align: right;">9,950</td>
+<td style="text-align: right;">9,950</td>
+</tr>
+<tr class="odd">
+<td>kmknn</td>
 <td>BiocNeighbors</td>
-<td style="text-align: right;">858.9</td>
+<td style="text-align: right;">859.1</td>
 <td style="text-align: right;">255</td>
 <td style="text-align: right;">255</td>
 <td style="text-align: right;">255</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>kd_tree</td>
 <td>RANN</td>
 <td style="text-align: right;">-</td>
@@ -351,13 +367,13 @@
 <td style="text-align: right;">6</td>
 <td style="text-align: right;">6</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>kd_tree</td>
 <td>FNN</td>
 <td style="text-align: right;">-</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">6</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
 </tr>
 </tbody>
 </table></section><section class="level3"><h3 id="fashion-mnist-1-thread">Fashion-MNIST, 1 thread<a class="anchor" aria-label="anchor" href="#fashion-mnist-1-thread"></a>
@@ -380,110 +396,118 @@
 <tr class="odd">
 <td>hnsw</td>
 <td><strong>annsearchR</strong></td>
-<td style="text-align: right;">17.3</td>
-<td style="text-align: right;">23,310</td>
-<td style="text-align: right;">15,848</td>
-<td style="text-align: right;">9,970</td>
+<td style="text-align: right;">16.2</td>
+<td style="text-align: right;">23,923</td>
+<td style="text-align: right;">16,611</td>
+<td style="text-align: right;">10,493</td>
 </tr>
 <tr class="even">
 <td>hnsw</td>
 <td>RcppHNSW</td>
-<td style="text-align: right;">67.6</td>
-<td style="text-align: right;">5,568</td>
-<td style="text-align: right;">4,016</td>
-<td style="text-align: right;">2,711</td>
+<td style="text-align: right;">66.1</td>
+<td style="text-align: right;">5,764</td>
+<td style="text-align: right;">4,114</td>
+<td style="text-align: right;">2,769</td>
 </tr>
 <tr class="odd">
 <td>hnsw</td>
 <td>BiocNeighbors</td>
-<td style="text-align: right;">67.3</td>
-<td style="text-align: right;">1,769</td>
-<td style="text-align: right;">1,769</td>
-<td style="text-align: right;">1,769</td>
+<td style="text-align: right;">66.9</td>
+<td style="text-align: right;">1,772</td>
+<td style="text-align: right;">1,772</td>
+<td style="text-align: right;">1,772</td>
 </tr>
 <tr class="even">
 <td>nndescent</td>
 <td><strong>annsearchR</strong></td>
-<td style="text-align: right;">10.8</td>
-<td style="text-align: right;">15,773</td>
-<td style="text-align: right;">15,773</td>
-<td style="text-align: right;">5,519</td>
+<td style="text-align: right;">9.4</td>
+<td style="text-align: right;">25,445</td>
+<td style="text-align: right;">21,053</td>
+<td style="text-align: right;">7,831</td>
 </tr>
 <tr class="odd">
 <td>nndescent</td>
 <td>rnndescent</td>
-<td style="text-align: right;">76.7</td>
-<td style="text-align: right;">3,912</td>
-<td style="text-align: right;">3,495</td>
-<td style="text-align: right;">2,507</td>
+<td style="text-align: right;">77.1</td>
+<td style="text-align: right;">3,864</td>
+<td style="text-align: right;">3,416</td>
+<td style="text-align: right;">2,519</td>
 </tr>
 <tr class="even">
+<td>pipnn</td>
+<td><strong>annsearchR</strong></td>
+<td style="text-align: right;">2.4</td>
+<td style="text-align: right;">20,000</td>
+<td style="text-align: right;">14,599</td>
+<td style="text-align: right;">9,699</td>
+</tr>
+<tr class="odd">
 <td>ivf</td>
 <td><strong>annsearchR</strong></td>
 <td style="text-align: right;">0.5</td>
-<td style="text-align: right;">34,602</td>
-<td style="text-align: right;">34,602</td>
-<td style="text-align: right;">29,412</td>
-</tr>
-<tr class="odd">
-<td>annoy</td>
-<td><strong>annsearchR</strong></td>
-<td style="text-align: right;">5.7</td>
-<td style="text-align: right;">4,527</td>
-<td style="text-align: right;">4,527</td>
-<td style="text-align: right;">2,224</td>
+<td style="text-align: right;">34,247</td>
+<td style="text-align: right;">34,247</td>
+<td style="text-align: right;">29,851</td>
 </tr>
 <tr class="even">
+<td>annoy</td>
+<td><strong>annsearchR</strong></td>
+<td style="text-align: right;">5.8</td>
+<td style="text-align: right;">4,476</td>
+<td style="text-align: right;">4,476</td>
+<td style="text-align: right;">2,182</td>
+</tr>
+<tr class="odd">
 <td>annoy</td>
 <td>RcppAnnoy</td>
-<td style="text-align: right;">15.8</td>
-<td style="text-align: right;">1,510</td>
-<td style="text-align: right;">810</td>
-<td style="text-align: right;">440</td>
+<td style="text-align: right;">15.9</td>
+<td style="text-align: right;">1,516</td>
+<td style="text-align: right;">799</td>
+<td style="text-align: right;">435</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>annoy</td>
 <td>BiocNeighbors</td>
-<td style="text-align: right;">15.2</td>
-<td style="text-align: right;">622</td>
-<td style="text-align: right;">622</td>
+<td style="text-align: right;">15.4</td>
+<td style="text-align: right;">612</td>
+<td style="text-align: right;">612</td>
 <td style="text-align: right;">n/a</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>exhaustive</td>
 <td><strong>annsearchR</strong></td>
-<td style="text-align: right;">0.2</td>
-<td style="text-align: right;">6,039</td>
-<td style="text-align: right;">6,039</td>
-<td style="text-align: right;">6,039</td>
-</tr>
-<tr class="odd">
-<td>kmknn</td>
-<td><strong>annsearchR</strong></td>
-<td style="text-align: right;">0.5</td>
-<td style="text-align: right;">5,970</td>
-<td style="text-align: right;">5,970</td>
-<td style="text-align: right;">5,970</td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">5,935</td>
+<td style="text-align: right;">5,935</td>
+<td style="text-align: right;">5,935</td>
 </tr>
 <tr class="even">
 <td>kmknn</td>
-<td>BiocNeighbors</td>
-<td style="text-align: right;">116.8</td>
-<td style="text-align: right;">100</td>
-<td style="text-align: right;">100</td>
-<td style="text-align: right;">100</td>
+<td><strong>annsearchR</strong></td>
+<td style="text-align: right;">0.6</td>
+<td style="text-align: right;">6,101</td>
+<td style="text-align: right;">6,101</td>
+<td style="text-align: right;">6,101</td>
 </tr>
 <tr class="odd">
-<td>kd_tree</td>
-<td>FNN</td>
-<td style="text-align: right;">-</td>
-<td style="text-align: right;">30</td>
-<td style="text-align: right;">30</td>
-<td style="text-align: right;">30</td>
+<td>kmknn</td>
+<td>BiocNeighbors</td>
+<td style="text-align: right;">116.3</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
 </tr>
 <tr class="even">
 <td>kd_tree</td>
 <td>RANN</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">31</td>
+</tr>
+<tr class="odd">
+<td>kd_tree</td>
+<td>FNN</td>
 <td style="text-align: right;">-</td>
 <td style="text-align: right;">30</td>
 <td style="text-align: right;">30</td>
@@ -494,17 +518,19 @@
 </h2>
 <ul>
 <li>
-<strong>HNSW:</strong> annsearchR runs about 2x the queries per second of RcppHNSW at every recall target on both datasets with 10 threads, and builds 1.9 to 2.4x faster. Recall at the same <code>ef_search</code> is within about 0.02 of RcppHNSW’s, so the graphs are of the same quality; the Rust search is just quicker. On one thread the gap widens to 3.7 to 4.2x: RcppHNSW gains more from extra threads than annsearchR does.</li>
+<strong>HNSW:</strong> annsearchR runs about 2x the queries per second of RcppHNSW at every recall target on both datasets with 10 threads, and builds 1.9 to 2.4x faster. Recall at the same <code>ef_search</code> is within about 0.02 of RcppHNSW’s, so the graphs are of the same quality; the Rust search is just quicker. On one thread the gap widens to 3.8 to 4.2x: RcppHNSW gains more from extra threads than annsearchR does.</li>
 <li>
-<strong>IVF:</strong> builds in 0.4 s on Fashion-MNIST and 1.1 s on SIFT and, with 10 threads, is the fastest index at every recall target on Fashion-MNIST and at 0.95 and 0.99 on SIFT. HNSW still wins at recall 0.90 on SIFT. No other R package ships IVF.</li>
+<strong>IVF:</strong> builds in 0.4 s on Fashion-MNIST and 1.0 s on SIFT and, with 10 threads, is the fastest index at every recall target on Fashion-MNIST and at 0.95 and 0.99 on SIFT. NN-Descent wins at recall 0.90 on SIFT. No other R package ships IVF.</li>
 <li>
-<strong>NN-Descent:</strong> against rnndescent, 4.3x faster at recall 0.90 on Fashion-MNIST and 18x on SIFT, with builds 7 to 9x faster.</li>
+<strong>NN-Descent:</strong> against rnndescent, 6x faster at recall 0.90 on Fashion-MNIST and 63x on SIFT, with builds 8 to 11x faster. At recall 0.99 the gap closes to 3x and 9x.</li>
 <li>
-<strong>Annoy:</strong> RcppAnnoy has no threaded query of its own. The “(threaded)” rows do what Seurat does: save the index to a temporary file and search it from C++ over a RcppThread pool (an idea from uwot), save cost included. annsearchR still does 1.5 to 3.5x the QPS and builds 10 to 12x faster.</li>
+<strong>PiPNN:</strong> the fastest graph build here, 6x quicker than HNSW on Fashion-MNIST and 9x on SIFT, because it never runs a beam search while building. It gives up 6 to 18% of HNSW’s QPS at the same recall. No other R package ships it.</li>
 <li>
-<strong>Exact search:</strong> annsearchR’s KMKNN is now its fastest exact search on 10 threads: 1.5x its own brute force on Fashion-MNIST and 2.1x on SIFT, and 28 to 33x BiocNeighbors’ KMKNN. On one thread the two are level. Both beat the single-threaded FNN and RANN kd-trees by a mile, about 570x for brute force on Fashion-MNIST.</li>
+<strong>Annoy:</strong> RcppAnnoy has no threaded query of its own. The “(threaded)” rows do what Seurat does: save the index to a temporary file and search it from C++ over a RcppThread pool (an idea from uwot), save cost included. annsearchR still does 1.5 to 3.7x the QPS and builds 10 to 12x faster.</li>
 <li>
-<strong>Builds:</strong> BiocNeighbors builds its HNSW, Annoy and KMKNN indices on one thread whatever <code>num.threads</code> says, which is where its 9.5 and 14.3 minute SIFT builds come from.</li>
+<strong>Exact search:</strong> annsearchR’s KMKNN is its fastest exact search on 10 threads: 1.5x its own brute force on Fashion-MNIST and 2.8x on SIFT, and 31 to 39x BiocNeighbors’ KMKNN. On one thread the two are level. Both beat the single-threaded FNN and RANN kd-trees by a mile, about 560x for brute force on Fashion-MNIST.</li>
+<li>
+<strong>Builds:</strong> BiocNeighbors builds its HNSW, Annoy and KMKNN indices on one thread whatever <code>num.threads</code> says, which is where its 9.3 and 14.3 minute SIFT builds come from.</li>
 </ul></section><section class="level2"><h2 id="single-cell-tahoe-pca">Single cell: Tahoe PCA<a class="anchor" aria-label="anchor" href="#single-cell-tahoe-pca"></a>
 </h2>
 <p>Queries per second on held-out points is the ann-benchmarks question. Single cell asks a different one: how long until I have the kNN graph over all my cells? Every UMAP and Leiden run starts from that graph. In the big R frameworks it comes from Annoy: Seurat’s <code>FindNeighbors()</code> builds it with RcppAnnoy, scrapper’s <code>buildSnnGraph()</code> with BiocNeighbors’ Annoy. Both build the 50 trees on one thread. So here’s the time to the graph on real data, followed by the usual sweep.</p>
@@ -543,88 +569,100 @@
 <tr class="odd">
 <td>ivf</td>
 <td><strong>annsearchR</strong></td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">1.0</td>
 <td style="text-align: right;">1.2</td>
-<td style="text-align: right;">1.2</td>
-<td style="text-align: right;">1.5</td>
-<td style="text-align: right;">2.9</td>
-<td style="text-align: right;">2.9</td>
-<td style="text-align: right;">3.8</td>
+<td style="text-align: right;">2.6</td>
+<td style="text-align: right;">2.6</td>
+<td style="text-align: right;">3.0</td>
 </tr>
 <tr class="even">
-<td>nndescent, <code><a href="../reference/knn_graph_nndescent.html">knn_graph_nndescent()</a></code>
-</td>
+<td>pipnn</td>
 <td><strong>annsearchR</strong></td>
-<td style="text-align: right;">2.1</td>
-<td style="text-align: right;">2.1</td>
-<td style="text-align: right;">2.1</td>
-<td style="text-align: right;">4.9</td>
-<td style="text-align: right;">4.9</td>
-<td style="text-align: right;">4.9</td>
+<td style="text-align: right;">1.9</td>
+<td style="text-align: right;">1.9</td>
+<td style="text-align: right;">2.3</td>
+<td style="text-align: right;">4.1</td>
+<td style="text-align: right;">4.1</td>
+<td style="text-align: right;">5.1</td>
 </tr>
 <tr class="odd">
 <td>nndescent, <code>$extract_knn()</code>
 </td>
 <td><strong>annsearchR</strong></td>
-<td style="text-align: right;">2.4</td>
-<td style="text-align: right;">2.4</td>
-<td style="text-align: right;">2.4</td>
-<td style="text-align: right;">6.2</td>
-<td style="text-align: right;">6.2</td>
-<td style="text-align: right;">6.2</td>
+<td style="text-align: right;">1.8</td>
+<td style="text-align: right;">1.8</td>
+<td style="text-align: right;">1.8</td>
+<td style="text-align: right;">4.6</td>
+<td style="text-align: right;">4.6</td>
+<td style="text-align: right;">4.6</td>
 </tr>
 <tr class="even">
+<td>nndescent, <code><a href="../reference/knn_graph_nndescent.html">knn_graph_nndescent()</a></code>
+</td>
+<td><strong>annsearchR</strong></td>
+<td style="text-align: right;">1.9</td>
+<td style="text-align: right;">1.9</td>
+<td style="text-align: right;">1.9</td>
+<td style="text-align: right;">5.0</td>
+<td style="text-align: right;">5.0</td>
+<td style="text-align: right;">5.0</td>
+</tr>
+<tr class="odd">
 <td>kmknn (exact)</td>
 <td><strong>annsearchR</strong></td>
-<td style="text-align: right;">4.2</td>
-<td style="text-align: right;">4.2</td>
-<td style="text-align: right;">4.2</td>
-<td style="text-align: right;">12.6</td>
-<td style="text-align: right;">12.6</td>
-<td style="text-align: right;">12.6</td>
-</tr>
-<tr class="odd">
-<td>annoy</td>
-<td><strong>annsearchR</strong></td>
-<td style="text-align: right;">3.9</td>
-<td style="text-align: right;">6.7</td>
-<td style="text-align: right;">6.7</td>
-<td style="text-align: right;">8.7</td>
-<td style="text-align: right;">15.6</td>
-<td style="text-align: right;">23.5</td>
+<td style="text-align: right;">3.7</td>
+<td style="text-align: right;">3.7</td>
+<td style="text-align: right;">3.7</td>
+<td style="text-align: right;">10.2</td>
+<td style="text-align: right;">10.2</td>
+<td style="text-align: right;">10.2</td>
 </tr>
 <tr class="even">
-<td>hnsw</td>
+<td>annoy</td>
 <td><strong>annsearchR</strong></td>
-<td style="text-align: right;">7.8</td>
-<td style="text-align: right;">7.8</td>
-<td style="text-align: right;">8.7</td>
-<td style="text-align: right;">18.6</td>
-<td style="text-align: right;">19.1</td>
-<td style="text-align: right;">24.2</td>
+<td style="text-align: right;">3.6</td>
+<td style="text-align: right;">6.4</td>
+<td style="text-align: right;">6.4</td>
+<td style="text-align: right;">8.5</td>
+<td style="text-align: right;">15.3</td>
+<td style="text-align: right;">23.1</td>
 </tr>
 <tr class="odd">
+<td>hnsw</td>
+<td><strong>annsearchR</strong></td>
+<td style="text-align: right;">7.4</td>
+<td style="text-align: right;">7.4</td>
+<td style="text-align: right;">8.4</td>
+<td style="text-align: right;">18.2</td>
+<td style="text-align: right;">18.7</td>
+<td style="text-align: right;">23.8</td>
+</tr>
+<tr class="even">
 <td>annoy</td>
 <td>RcppAnnoy (threaded)</td>
-<td style="text-align: right;">29.4</td>
-<td style="text-align: right;">32.6</td>
-<td style="text-align: right;">39.7</td>
-<td style="text-align: right;">68.1</td>
-<td style="text-align: right;">85.0</td>
-<td style="text-align: right;">108.7</td>
+<td style="text-align: right;">25.4</td>
+<td style="text-align: right;">28.5</td>
+<td style="text-align: right;">35.5</td>
+<td style="text-align: right;">62.4</td>
+<td style="text-align: right;">78.8</td>
+<td style="text-align: right;">101.3</td>
 </tr>
 </tbody>
 </table>
 <ul>
 <li>
-<strong>Annoy is the slow part of the pipeline.</strong> RcppAnnoy needs 68 s for the 1M graph at recall 0.90, most of it the single-threaded build. annsearchR’s own Annoy gets there in 8.7 s.</li>
+<strong>Annoy is the slow part of the pipeline.</strong> RcppAnnoy needs 62 s for the 1M graph at recall 0.90, most of it the single-threaded build. annsearchR’s own Annoy gets there in 8.5 s.</li>
 <li>
-<strong>Exact beats approximate.</strong> KMKNN gets the exact graph over 1M cells in 12.6 s, 5x faster than RcppAnnoy at recall 0.90.</li>
+<strong>Exact beats approximate.</strong> KMKNN gets the exact graph over 1M cells in 10.2 s, 6x faster than RcppAnnoy at recall 0.90.</li>
 <li>
-<strong>NN-Descent is the no-brainer.</strong> 0.995 recall in 4.9 s at 1M, nothing to tune. The graph is the build, so skipping the index saves another 20%.</li>
+<strong>NN-Descent is the no-brainer.</strong> 0.995 recall in 4.6 s at 1M, nothing to tune. <code><a href="../reference/knn_graph_nndescent.html">knn_graph_nndescent()</a></code> is a touch slower than <code>$extract_knn()</code> now, but it never holds the index, so it wins on peak memory.</li>
 <li>
-<strong>IVF is the fastest at every recall target</strong>, 23x RcppAnnoy at 1M and recall 0.90.</li>
+<strong>PiPNN gets there first among the graph indices</strong>, 4.1 s at recall 0.96 on 1M cells: a 3.3 s build, then the self-query.</li>
 <li>
-<strong>HNSW is the wrong tool for this job.</strong> Its query is nearly free, but the 16.5 s build dominates when you only want one graph.</li>
+<strong>IVF is the fastest at every recall target</strong>, 24x RcppAnnoy at 1M and recall 0.90.</li>
+<li>
+<strong>HNSW is the wrong tool for this job.</strong> Its query is nearly free, but the 16.1 s build dominates when you only want one graph.</li>
 </ul></section><section class="level3"><h3 id="queries-per-second-1m-cells">Queries per second, 1M cells<a class="anchor" aria-label="anchor" href="#queries-per-second-1m-cells"></a>
 </h3>
 <p>The ann-benchmarks protocol on the 1M subset, with 10,000 held-out cells as queries and recall@15.</p>
@@ -645,118 +683,126 @@
 <tr class="odd">
 <td>hnsw</td>
 <td><strong>annsearchR</strong></td>
-<td style="text-align: right;">16.1</td>
-<td style="text-align: right;">357,143</td>
-<td style="text-align: right;">217,391</td>
+<td style="text-align: right;">15.9</td>
+<td style="text-align: right;">344,828</td>
+<td style="text-align: right;">212,766</td>
 <td style="text-align: right;">125,000</td>
 </tr>
 <tr class="even">
 <td>hnsw</td>
 <td>RcppHNSW</td>
-<td style="text-align: right;">20.7</td>
-<td style="text-align: right;">126,582</td>
-<td style="text-align: right;">126,582</td>
-<td style="text-align: right;">78,740</td>
+<td style="text-align: right;">22.4</td>
+<td style="text-align: right;">128,205</td>
+<td style="text-align: right;">128,205</td>
+<td style="text-align: right;">69,444</td>
 </tr>
 <tr class="odd">
 <td>hnsw</td>
 <td>BiocNeighbors</td>
-<td style="text-align: right;">152.1</td>
-<td style="text-align: right;">77,519</td>
-<td style="text-align: right;">77,519</td>
-<td style="text-align: right;">77,519</td>
+<td style="text-align: right;">154.4</td>
+<td style="text-align: right;">74,074</td>
+<td style="text-align: right;">74,074</td>
+<td style="text-align: right;">74,074</td>
 </tr>
 <tr class="even">
 <td>nndescent</td>
 <td><strong>annsearchR</strong></td>
-<td style="text-align: right;">10.1</td>
-<td style="text-align: right;">277,778</td>
-<td style="text-align: right;">200,000</td>
-<td style="text-align: right;">70,423</td>
+<td style="text-align: right;">7.9</td>
+<td style="text-align: right;">384,615</td>
+<td style="text-align: right;">270,270</td>
+<td style="text-align: right;">90,909</td>
 </tr>
 <tr class="odd">
 <td>nndescent</td>
 <td>rnndescent</td>
-<td style="text-align: right;">151.0</td>
-<td style="text-align: right;">2,202</td>
-<td style="text-align: right;">2,202</td>
-<td style="text-align: right;">1,983</td>
+<td style="text-align: right;">150.4</td>
+<td style="text-align: right;">1,844</td>
+<td style="text-align: right;">1,844</td>
+<td style="text-align: right;">1,771</td>
 </tr>
 <tr class="even">
+<td>pipnn</td>
+<td><strong>annsearchR</strong></td>
+<td style="text-align: right;">3.2</td>
+<td style="text-align: right;">232,558</td>
+<td style="text-align: right;">172,414</td>
+<td style="text-align: right;">108,696</td>
+</tr>
+<tr class="odd">
 <td>ivf</td>
 <td><strong>annsearchR</strong></td>
 <td style="text-align: right;">0.4</td>
-<td style="text-align: right;">250,000</td>
-<td style="text-align: right;">250,000</td>
-<td style="text-align: right;">192,308</td>
+<td style="text-align: right;">222,222</td>
+<td style="text-align: right;">222,222</td>
+<td style="text-align: right;">204,082</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>annoy</td>
 <td><strong>annsearchR</strong></td>
 <td style="text-align: right;">2.2</td>
-<td style="text-align: right;">83,333</td>
-<td style="text-align: right;">43,103</td>
-<td style="text-align: right;">29,070</td>
-</tr>
-<tr class="even">
-<td>annoy</td>
-<td>RcppAnnoy (threaded)</td>
-<td style="text-align: right;">39.1</td>
-<td style="text-align: right;">27,778</td>
-<td style="text-align: right;">15,408</td>
-<td style="text-align: right;">13,889</td>
+<td style="text-align: right;">80,645</td>
+<td style="text-align: right;">41,667</td>
+<td style="text-align: right;">28,169</td>
 </tr>
 <tr class="odd">
 <td>annoy</td>
-<td>BiocNeighbors</td>
-<td style="text-align: right;">35.4</td>
-<td style="text-align: right;">15,408</td>
-<td style="text-align: right;">15,408</td>
-<td style="text-align: right;">15,408</td>
+<td>RcppAnnoy (threaded)</td>
+<td style="text-align: right;">39.5</td>
+<td style="text-align: right;">27,778</td>
+<td style="text-align: right;">19,120</td>
+<td style="text-align: right;">13,624</td>
 </tr>
 <tr class="even">
+<td>annoy</td>
+<td>BiocNeighbors</td>
+<td style="text-align: right;">35.5</td>
+<td style="text-align: right;">13,316</td>
+<td style="text-align: right;">13,316</td>
+<td style="text-align: right;">13,316</td>
+</tr>
+<tr class="odd">
 <td>exhaustive</td>
 <td><strong>annsearchR</strong></td>
 <td style="text-align: right;">0.1</td>
-<td style="text-align: right;">4,583</td>
-<td style="text-align: right;">4,583</td>
-<td style="text-align: right;">4,583</td>
-</tr>
-<tr class="odd">
-<td>kmknn</td>
-<td><strong>annsearchR</strong></td>
-<td style="text-align: right;">0.4</td>
-<td style="text-align: right;">56,497</td>
-<td style="text-align: right;">56,497</td>
-<td style="text-align: right;">56,497</td>
+<td style="text-align: right;">4,303</td>
+<td style="text-align: right;">4,303</td>
+<td style="text-align: right;">4,303</td>
 </tr>
 <tr class="even">
 <td>kmknn</td>
-<td>BiocNeighbors</td>
-<td style="text-align: right;">125.2</td>
-<td style="text-align: right;">15,898</td>
-<td style="text-align: right;">15,898</td>
-<td style="text-align: right;">15,898</td>
+<td><strong>annsearchR</strong></td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">68,027</td>
+<td style="text-align: right;">68,027</td>
+<td style="text-align: right;">68,027</td>
 </tr>
 <tr class="odd">
+<td>kmknn</td>
+<td>BiocNeighbors</td>
+<td style="text-align: right;">125.5</td>
+<td style="text-align: right;">15,221</td>
+<td style="text-align: right;">15,221</td>
+<td style="text-align: right;">15,221</td>
+</tr>
+<tr class="even">
 <td>kd_tree</td>
 <td>RANN</td>
 <td style="text-align: right;">-</td>
-<td style="text-align: right;">146</td>
-<td style="text-align: right;">146</td>
-<td style="text-align: right;">146</td>
+<td style="text-align: right;">144</td>
+<td style="text-align: right;">144</td>
+<td style="text-align: right;">144</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>kd_tree</td>
 <td>FNN</td>
 <td style="text-align: right;">-</td>
-<td style="text-align: right;">138</td>
-<td style="text-align: right;">138</td>
-<td style="text-align: right;">138</td>
+<td style="text-align: right;">136</td>
+<td style="text-align: right;">136</td>
+<td style="text-align: right;">136</td>
 </tr>
 </tbody>
 </table>
-<p>Same picture as ann-benchmarks: annsearchR’s Annoy does 2 to 3x the QPS of RcppAnnoy and builds 17x faster, HNSW is 1.6 to 2.8x RcppHNSW, NN-Descent 35 to 126x rnndescent, and BiocNeighbors’ single-threaded builds take 2 to 2.5 minutes at 1M.</p>
+<p>Same picture as ann-benchmarks: annsearchR’s Annoy does 2 to 3x the QPS of RcppAnnoy and builds 18x faster, HNSW is 1.7 to 2.7x RcppHNSW, NN-Descent 51 to 209x rnndescent, and BiocNeighbors’ single-threaded builds take 2 to 2.6 minutes at 1M. NN-Descent overtakes HNSW at recall 0.90 and 0.95 here; PiPNN trails HNSW by 13 to 33% on QPS but builds 5x faster.</p>
 </section></section><section class="level2"><h2 id="caveats">Caveats<a class="anchor" aria-label="anchor" href="#caveats"></a>
 </h2>
 <ul>
@@ -765,7 +811,7 @@
 <li>
 <strong>BiocNeighbors HNSW and Annoy are single points.</strong> Its prebuilt index bakes the search parameter in, so sweeping it would mean one rebuild per point. We matched it to the middle of the sweep instead (<code>ef.search = 80</code>, <code>search_k = 5,000</code>).</li>
 <li>
-<strong>rnndescent spends its time per query, not in the search.</strong> Its QPS stays flat across the whole <code>epsilon</code> sweep while recall climbs from 0.59 to 0.99 on SIFT. A fixed cost per call is about 0.25 s, about 5% of a 10,000-query call; the rest is roughly 0.44 ms per query regardless of <code>epsilon</code>. Where exactly that goes is inside its C++ code and wasn’t profiled further.</li>
+<strong>rnndescent spends its time per query, not in the search.</strong> Its QPS stays flat from <code>epsilon</code> 0 to 0.3 while recall climbs from 0.59 to 0.99 on SIFT; only beyond that does the search itself start to cost. A fixed cost per call is about 0.25 s, about 5% of a 10,000-query call; the rest is roughly 0.44 ms per query regardless of <code>epsilon</code>. Where exactly that goes is inside its C++ code and wasn’t profiled further.</li>
 <li>
 <strong>SIFT ground truth:</strong> annsearchR’s exhaustive search reaches recall 0.9993 against the file’s own ground truth, not 1.0000. Ties between integer-valued descriptors are the likely reason; nothing in the tables depends on it.</li>
 </ul></section><section class="level2"><h2 id="rerunning">Rerunning<a class="anchor" aria-label="anchor" href="#rerunning"></a>

@@ -1,7 +1,7 @@
 # Recall of an approximate kNN result against ground truth
 
 **\[experimental\]** Use
-[`knn_recall()`](https://gregorlueg.github.io/annsearchR/reference/knn_recall.md)
+[`knn_recall()`](https://bixverse.github.io/annsearchR/reference/knn_recall.md)
 instead.
 
 ## Usage

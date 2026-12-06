@@ -3,7 +3,7 @@
 IVF with spilling: every point also lands in a second cell, picked by a
 rule that accounts for the residual it carries in its first. Buys recall
 at a given `nprobe` over
-[IvfIndex](https://gregorlueg.github.io/annsearchR/reference/IvfIndex.md),
+[IvfIndex](https://bixverse.github.io/annsearchR/reference/IvfIndex.md),
 but scans about twice the candidates per probe, so compare the two on
 query time, not on `nprobe`. No Manhattan.
 
@@ -20,7 +20,7 @@ Bessa S, Mazaré P-E, Szilvasy G, Touvron H, Picard D, Douze M, Jégou H
 
 ## Super class
 
-[`AnnIndex`](https://gregorlueg.github.io/annsearchR/reference/AnnIndex.md)
+[`AnnIndex`](https://bixverse.github.io/annsearchR/reference/AnnIndex.md)
 -\> `SoarIndex`
 
 ## Active bindings
@@ -39,10 +39,10 @@ Bessa S, Mazaré P-E, Szilvasy G, Touvron H, Picard D, Douze M, Jégou H
 
 Inherited methods
 
-- [`AnnIndex$predict()`](https://gregorlueg.github.io/annsearchR/reference/AnnIndex.html#method-predict)
-- [`AnnIndex$print()`](https://gregorlueg.github.io/annsearchR/reference/AnnIndex.html#method-print)
-- [`AnnIndex$query_self()`](https://gregorlueg.github.io/annsearchR/reference/AnnIndex.html#method-query_self)
-- [`AnnIndex$save()`](https://gregorlueg.github.io/annsearchR/reference/AnnIndex.html#method-save)
+- [`AnnIndex$predict()`](https://bixverse.github.io/annsearchR/reference/AnnIndex.html#method-predict)
+- [`AnnIndex$print()`](https://bixverse.github.io/annsearchR/reference/AnnIndex.html#method-print)
+- [`AnnIndex$query_self()`](https://bixverse.github.io/annsearchR/reference/AnnIndex.html#method-query_self)
+- [`AnnIndex$save()`](https://bixverse.github.io/annsearchR/reference/AnnIndex.html#method-save)
 
 ------------------------------------------------------------------------
 
@@ -72,7 +72,7 @@ Build the index.
 
   Numeric matrix or data.frame. Samples x features. An index pointer is
   also accepted;
-  [`load_ann_index()`](https://gregorlueg.github.io/annsearchR/reference/load_ann_index.md)
+  [`load_ann_index()`](https://bixverse.github.io/annsearchR/reference/load_ann_index.md)
   uses that path.
 
 - `metric`:

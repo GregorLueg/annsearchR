@@ -11,17 +11,17 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/GregorLueg/annsearchR/blob/main/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/bixverse/annsearchR/blob/main/DESCRIPTION)
 
 Lueg G (2026). *annsearchR: Fast Approximate Nearest Neighbour Search*.
-R package version 0.3.0, <https://gregorlueg.github.io/annsearchR/>.
+R package version 0.4.0, <https://bixverse.github.io/annsearchR/>.
 
     @Manual{,
       title = {annsearchR: Fast Approximate Nearest Neighbour Search},
       author = {Gregor Lueg},
       year = {2026},
-      note = {R package version 0.3.0},
-      url = {https://gregorlueg.github.io/annsearchR/},
+      note = {R package version 0.4.0},
+      url = {https://bixverse.github.io/annsearchR/},
     }
 
 ## Additional details
@@ -46,7 +46,7 @@ R package version 0.3.0, <https://gregorlueg.github.io/annsearchR/>.
     -------------------------------------------------------------
 
     Name:        ann-search-rs
-    Repository:  https://github.com/GregorLueg/ann-search-rs
+    Repository:  https://github.com/bixverse/ann-search-rs
     Authors:     Gregor Lueg
     License:     MIT
 

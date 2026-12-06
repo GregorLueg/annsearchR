@@ -2,7 +2,7 @@
 
 **\[experimental\]** Clusters with local anisotropy plus a globally
 shared off-axis subspace. Use
-[`generate_correlated_data()`](https://gregorlueg.github.io/annsearchR/reference/generate_correlated_data.md)
+[`generate_correlated_data()`](https://bixverse.github.io/annsearchR/reference/generate_correlated_data.md)
 instead.
 
 ## Usage

@@ -2,7 +2,7 @@
 
 **\[experimental\]** Separated Gaussian clusters joined by inter-cluster
 bridges. Use
-[`generate_clustered_data()`](https://gregorlueg.github.io/annsearchR/reference/generate_clustered_data.md)
+[`generate_clustered_data()`](https://bixverse.github.io/annsearchR/reference/generate_clustered_data.md)
 instead.
 
 ## Usage
