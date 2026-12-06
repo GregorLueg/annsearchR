@@ -20,6 +20,7 @@ use ann_search_rs::cpu::kmknn::KmknnIndex;
 use ann_search_rs::cpu::lsh::LSHIndex;
 use ann_search_rs::cpu::nndescent::NNDescent;
 use ann_search_rs::cpu::nsg::NsgIndex;
+use ann_search_rs::cpu::pipnn::PipnnIndex;
 use ann_search_rs::cpu::rnn_descent::RnnDescentIndex;
 use ann_search_rs::cpu::soar::SoarIndex;
 use ann_search_rs::cpu::vamana::VamanaIndex;
@@ -176,6 +177,7 @@ ann_indices! {
     NNDescent => NNDescent, "nndescent";
     Vamana => VamanaIndex, "vamana";
     Nsg => NsgIndex, "nsg";
+    Pipnn => PipnnIndex, "pipnn";
     RnnDescent => RnnDescentIndex, "rnndescent";
 }
 

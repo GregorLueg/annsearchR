@@ -29,7 +29,7 @@ International Conference on World Wide Web}, 577-586.
 \section{Active bindings}{
   \if{html}{\out{<div class="r6-active-bindings">}}
   \describe{
-    \item{\code{ef_search}}{Integer or \code{NULL}. Beam width at query time.}
+    \item{\code{epsilon}}{Numeric or \code{NULL}. Search bound relaxation at query time.}
 
     \item{\code{k_graph}}{Integer. Degree of the built graph. Read-only.}
   }
@@ -67,7 +67,7 @@ International Conference on World Wide Web}, 577-586.
   max_iter = NULL,
   max_candidates = NULL,
   n_trees = NULL,
-  ef_search = NULL,
+  epsilon = NULL,
   seed = 42L,
   precision = c("float", "double"),
   .verbose = FALSE
@@ -92,8 +92,10 @@ occluded edge after descent. \code{0} disables pruning.}
 local join. \code{NULL} uses \code{min(k_graph, 60)}.}
       \item{\code{n_trees}}{Integer or \code{NULL}. Random projection trees for the seed
 graph. \code{NULL} uses \code{min(5 + round(sqrt(n) / 20), 64)}.}
-      \item{\code{ef_search}}{Integer or \code{NULL}. Beam width at query time. \code{NULL}
-uses \code{clamp(2 * k, 50, 200)}. Can be changed after the build.}
+      \item{\code{epsilon}}{Numeric or \code{NULL}. Search bound relaxation at query time:
+the walk stops once no candidate lies within the current kth distance
+relaxed by \code{epsilon}. Higher gives more recall, slower queries. \code{NULL}
+uses 0.2. Can be changed after the build.}
       \item{\code{seed}}{Integer. Fixes the seed graph and the sampling.}
       \item{\code{precision}}{String. \code{"float"} stores the data as f32, \code{"double"}
 as f64.}

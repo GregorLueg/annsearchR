@@ -747,7 +747,7 @@ rs_nndescent_build <- function(data, metric, k_graph, delta, diversify_prob, max
 #' @param ptr External pointer to the index.
 #' @param data Numeric matrix. Queries x features.
 #' @param k Integer. Number of neighbours.
-#' @param ef_search Integer or `NULL`. Beam width at query time.
+#' @param epsilon Numeric or `NULL`. Search bound relaxation at query time.
 #' @param sqrt Boolean. Square root the distances (true Euclidean).
 #' @param return_dist Boolean. Return the distances.
 #' @param verbose Integer. 0 silent, 1 progress, 2 detailed.
@@ -756,7 +756,7 @@ rs_nndescent_build <- function(data, metric, k_graph, delta, diversify_prob, max
 #' matrix or `NULL`).
 #'
 #' @keywords internal
-rs_nndescent_query <- function(ptr, data, k, ef_search, sqrt, return_dist, verbose) .Call(wrap__rs_nndescent_query, ptr, data, k, ef_search, sqrt, return_dist, verbose)
+rs_nndescent_query <- function(ptr, data, k, epsilon, sqrt, return_dist, verbose) .Call(wrap__rs_nndescent_query, ptr, data, k, epsilon, sqrt, return_dist, verbose)
 
 #' Self-query an NN-Descent index
 #'
@@ -766,7 +766,7 @@ rs_nndescent_query <- function(ptr, data, k, ef_search, sqrt, return_dist, verbo
 #'
 #' @param ptr External pointer to the index.
 #' @param k Integer. Number of neighbours, including the point itself.
-#' @param ef_search Integer or `NULL`. Beam width at query time.
+#' @param epsilon Numeric or `NULL`. Search bound relaxation at query time.
 #' @param sqrt Boolean. Square root the distances (true Euclidean).
 #' @param return_dist Boolean. Return the distances.
 #' @param verbose Integer. 0 silent, 1 progress, 2 detailed.
@@ -775,7 +775,7 @@ rs_nndescent_query <- function(ptr, data, k, ef_search, sqrt, return_dist, verbo
 #' matrix or `NULL`).
 #'
 #' @keywords internal
-rs_nndescent_self <- function(ptr, k, ef_search, sqrt, return_dist, verbose) .Call(wrap__rs_nndescent_self, ptr, k, ef_search, sqrt, return_dist, verbose)
+rs_nndescent_self <- function(ptr, k, epsilon, sqrt, return_dist, verbose) .Call(wrap__rs_nndescent_self, ptr, k, epsilon, sqrt, return_dist, verbose)
 
 #' Extract the converged NN-Descent graph
 #'
@@ -943,6 +943,71 @@ rs_nsg_query <- function(ptr, data, k, ef_search, sqrt, return_dist, verbose) .C
 #'
 #' @keywords internal
 rs_nsg_self <- function(ptr, k, ef_search, sqrt, return_dist, verbose) .Call(wrap__rs_nsg_self, ptr, k, ef_search, sqrt, return_dist, verbose)
+
+#' Build a PiPNN index
+#'
+#' @description
+#' `r lifecycle::badge("experimental")`
+#' Use [PipnnIndex] instead.
+#'
+#' @param data Numeric matrix. Samples x features.
+#' @param metric String. One of `c("euclidean", "cosine")`.
+#' @param r Integer. Maximum out-degree.
+#' @param alpha Numeric. RobustPrune slack.
+#' @param l_max Integer. HashPrune reservoir slots per node.
+#' @param leaf_k Integer. Nearest in-leaf neighbours each point links to.
+#' @param c_max Integer. Largest leaf.
+#' @param c_min Integer. Partition children below this are merged.
+#' @param fanout Integer vector. Leaders each point joins, per recursion depth.
+#' @param replicas Integer. Independent partitions.
+#' @param random_links Integer. Random candidates per node in the final prune.
+#' @param seed Integer. Random seed.
+#' @param precision String. `"float"` or `"double"`.
+#' @param verbose Integer. 0 silent, 1 progress, 2 detailed.
+#'
+#' @returns External pointer to the index.
+#'
+#' @keywords internal
+rs_pipnn_build <- function(data, metric, r, alpha, l_max, leaf_k, c_max, c_min, fanout, replicas, random_links, seed, precision, verbose) .Call(wrap__rs_pipnn_build, data, metric, r, alpha, l_max, leaf_k, c_max, c_min, fanout, replicas, random_links, seed, precision, verbose)
+
+#' Query a PiPNN index
+#'
+#' @description
+#' `r lifecycle::badge("experimental")`
+#' Use the `$predict()` method instead.
+#'
+#' @param ptr External pointer to the index.
+#' @param data Numeric matrix. Queries x features.
+#' @param k Integer. Number of neighbours.
+#' @param ef_search Integer or `NULL`. Beam width at query time.
+#' @param sqrt Boolean. Square root the distances (true Euclidean).
+#' @param return_dist Boolean. Return the distances.
+#' @param verbose Integer. 0 silent, 1 progress, 2 detailed.
+#'
+#' @returns A list with `idx` (1-based integer matrix) and `dist` (double
+#' matrix or `NULL`).
+#'
+#' @keywords internal
+rs_pipnn_query <- function(ptr, data, k, ef_search, sqrt, return_dist, verbose) .Call(wrap__rs_pipnn_query, ptr, data, k, ef_search, sqrt, return_dist, verbose)
+
+#' Self-query a PiPNN index
+#'
+#' @description
+#' `r lifecycle::badge("experimental")`
+#' Use the `$query_self()` method instead.
+#'
+#' @param ptr External pointer to the index.
+#' @param k Integer. Number of neighbours, including the point itself.
+#' @param ef_search Integer or `NULL`. Beam width at query time.
+#' @param sqrt Boolean. Square root the distances (true Euclidean).
+#' @param return_dist Boolean. Return the distances.
+#' @param verbose Integer. 0 silent, 1 progress, 2 detailed.
+#'
+#' @returns A list with `idx` (1-based integer matrix) and `dist` (double
+#' matrix or `NULL`).
+#'
+#' @keywords internal
+rs_pipnn_self <- function(ptr, k, ef_search, sqrt, return_dist, verbose) .Call(wrap__rs_pipnn_self, ptr, k, ef_search, sqrt, return_dist, verbose)
 
 #' Build a relative NN-Descent index
 #'

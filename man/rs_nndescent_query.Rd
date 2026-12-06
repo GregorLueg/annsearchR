@@ -4,7 +4,7 @@
 \alias{rs_nndescent_query}
 \title{Query an NN-Descent index}
 \usage{
-rs_nndescent_query(ptr, data, k, ef_search, sqrt, return_dist, verbose)
+rs_nndescent_query(ptr, data, k, epsilon, sqrt, return_dist, verbose)
 }
 \arguments{
 \item{ptr}{External pointer to the index.}
@@ -13,7 +13,7 @@ rs_nndescent_query(ptr, data, k, ef_search, sqrt, return_dist, verbose)
 
 \item{k}{Integer. Number of neighbours.}
 
-\item{ef_search}{Integer or \code{NULL}. Beam width at query time.}
+\item{epsilon}{Numeric or \code{NULL}. Search bound relaxation at query time.}
 
 \item{sqrt}{Boolean. Square root the distances (true Euclidean).}
 

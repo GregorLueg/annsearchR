@@ -15,11 +15,11 @@ parameters" says little. Instead each library builds once, its search-time knob
 is swept, and we read off the best queries per second (QPS) it reaches at 
 recall@10 of 0.90, 0.95 and 0.99.
 
-These are numbers from one machine on one day with annsearchR 0.3.0
-(ann-search-rs 0.13.1), frozen here rather than rebuilt with the package. 
+These are numbers from one machine on one day with annsearchR 0.4.0
+(ann-search-rs 0.14.0), frozen here rather than rebuilt with the package. 
 Everything needed to rerun them is in
 
-[`inst/benchmarks/`](https://github.com/GregorLueg/annsearchR/tree/main/inst/benchmarks).
+[`inst/benchmarks/`](https://github.com/bixverse/annsearchR/tree/main/inst/benchmarks).
 
 ## Setup
 
@@ -30,17 +30,20 @@ Everything needed to rerun them is in
   image descriptors). Both use 10,000 held-out queries, k = 10, Euclidean
   distance and the ground truth that ships with the HDF5 files.
 * **Matched build parameters:** HNSW at M = 16 and ef_construction = 200;
-  Annoy at 50 trees; NN-Descent graphs of degree 30.
-* **Swept at query time:** HNSW and NN-Descent `ef_search` from 10 to 640;
-  Annoy `search_k` from 500 to 50,000; IVF `nprobe` from 2 to 128;
-  rnndescent's `epsilon` from 0 to 0.3.
+  Annoy at 50 trees; NN-Descent graphs of degree 30. PiPNN at the crate
+  defaults (out-degree 32).
+* **Swept at query time:** HNSW and PiPNN `ef_search` from 10 to 640;
+  Annoy `search_k` from 500 to 50,000; IVF `nprobe` from 2 to 128; both
+  NN-Descent libraries `epsilon` from 0 to 1 (0 to 0.3 on Fashion-MNIST, 0 to
+  0.5 on Tahoe 1M, which already reach recall 0.99 there).
 * **Libraries:** annsearchR (Rust, via ann-search-rs), RcppHNSW (hnswlib),
   RcppAnnoy (Spotify's Annoy), BiocNeighbors (KMKNN, plus hnswlib and Annoy),
   rnndescent (NN-Descent), FNN and RANN (exact kd-trees).
 
 Each point is a single timed run over all 10,000 queries. Two repeat runs of
 the Fashion-MNIST sweep agreed within about 5% for most points, but one
-rnndescent point moved 1.5x between runs, so read small gaps as ties.
+rnndescent point moved 1.5x between runs. Two SIFT runs put HNSW and IVF within
+10% of each other and PiPNN within 16%. Read gaps that small as ties.
 
 ## Results
 
@@ -54,18 +57,19 @@ isn't worth building on that data.
 
 | Method | Library | Build (s) | QPS @ 0.90 | QPS @ 0.95 | QPS @ 0.99 |
 |---|---|---:|---:|---:|---:|
-| hnsw | **annsearchR** | 3.6 | 87,719 | 62,893 | 42,017 |
-| hnsw | RcppHNSW | 8.6 | 39,216 | 28,409 | 20,080 |
-| hnsw | BiocNeighbors | 67.6 | 13,089 | 13,089 | 13,089 |
-| nndescent | **annsearchR** | 2.3 | 68,027 | 68,027 | 27,174 |
-| nndescent | rnndescent | 16.3 | 15,873 | 14,388 | 12,063 |
-| ivf | **annsearchR** | 0.4 | 99,010 | 99,010 | 99,010 |
-| annoy | **annsearchR** | 1.7 | 21,368 | 21,368 | 10,811 |
-| annoy | RcppAnnoy (threaded) | 16.6 | 11,074 | 6,083 | 3,440 |
-| annoy | BiocNeighbors | 16.1 | 4,737 | 4,737 | n/a |
-| exhaustive | **annsearchR** | 0.1 | 17,036 | 17,036 | 17,036 |
-| kmknn | **annsearchR** | 0.4 | 25,000 | 25,000 | 25,000 |
-| kmknn | BiocNeighbors | 116.0 | 759 | 759 | 759 |
+| hnsw | **annsearchR** | 3.6 | 88,496 | 64,516 | 43,290 |
+| hnsw | RcppHNSW | 8.7 | 42,017 | 30,120 | 19,724 |
+| hnsw | BiocNeighbors | 67.3 | 13,605 | 13,605 | 13,605 |
+| nndescent | **annsearchR** | 1.9 | 99,010 | 82,645 | 34,483 |
+| nndescent | rnndescent | 14.7 | 16,103 | 14,948 | 11,403 |
+| pipnn | **annsearchR** | 0.6 | 75,188 | 54,348 | 40,650 |
+| ivf | **annsearchR** | 0.4 | 117,647 | 117,647 | 99,010 |
+| annoy | **annsearchR** | 1.7 | 22,272 | 22,272 | 11,148 |
+| annoy | RcppAnnoy (threaded) | 16.3 | 11,534 | 5,974 | 3,453 |
+| annoy | BiocNeighbors | 15.7 | 4,885 | 4,885 | n/a |
+| exhaustive | **annsearchR** | 0.2 | 16,807 | 16,807 | 16,807 |
+| kmknn | **annsearchR** | 0.4 | 24,691 | 24,691 | 24,691 |
+| kmknn | BiocNeighbors | 116.1 | 785 | 785 | 785 |
 | kd_tree | RANN | - | 30 | 30 | 30 |
 | kd_tree | FNN | - | 30 | 30 | 30 |
 
@@ -75,20 +79,21 @@ isn't worth building on that data.
 
 | Method | Library | Build (s) | QPS @ 0.90 | QPS @ 0.95 | QPS @ 0.99 |
 |---|---|---:|---:|---:|---:|
-| hnsw | **annsearchR** | 44.1 | 77,519 | 43,290 | 26,810 |
-| hnsw | RcppHNSW | 84.9 | 38,911 | 22,523 | 13,055 |
-| hnsw | BiocNeighbors | 572.6 | 22,026 | 22,026 | n/a |
-| nndescent | **annsearchR** | 20.8 | 43,103 | 23,641 | 7,508 |
-| nndescent | rnndescent | 188.8 | 2,338 | 2,338 | 2,087 |
-| ivf | **annsearchR** | 1.1 | 68,966 | 54,348 | 36,232 |
-| annoy | **annsearchR** | 7.2 | 12,005 | 6,887 | 2,778 |
-| annoy | BiocNeighbors | 82.9 | 7,911 | n/a | n/a |
-| annoy | RcppAnnoy (threaded) | 87.4 | 7,342 | 4,543 | 1,400 |
-| exhaustive | **annsearchR** | 0.4 | 3,369 | 3,369 | 3,369 |
-| kmknn | **annsearchR** | 1.4 | 7,231 | 7,231 | 7,231 |
-| kmknn | BiocNeighbors | 858.9 | 255 | 255 | 255 |
+| hnsw | **annsearchR** | 44.7 | 80,000 | 46,948 | 26,247 |
+| hnsw | RcppHNSW | 84.3 | 39,526 | 23,981 | 13,141 |
+| hnsw | BiocNeighbors | 558.0 | 24,390 | 24,390 | n/a |
+| nndescent | **annsearchR** | 17.8 | 108,696 | 53,763 | 13,812 |
+| nndescent | rnndescent | 197.9 | 1,715 | 1,511 | 1,511 |
+| pipnn | **annsearchR** | 5.2 | 65,789 | 40,161 | 21,834 |
+| ivf | **annsearchR** | 1.0 | 79,365 | 68,027 | 52,356 |
+| annoy | **annsearchR** | 6.9 | 12,500 | 7,163 | 3,427 |
+| annoy | BiocNeighbors | 78.7 | 8,711 | n/a | n/a |
+| annoy | RcppAnnoy (threaded) | 83.2 | 7,570 | 4,787 | 1,436 |
+| exhaustive | **annsearchR** | 0.4 | 3,510 | 3,510 | 3,510 |
+| kmknn | **annsearchR** | 1.0 | 9,950 | 9,950 | 9,950 |
+| kmknn | BiocNeighbors | 859.1 | 255 | 255 | 255 |
 | kd_tree | RANN | - | 6 | 6 | 6 |
-| kd_tree | FNN | - | 6 | 6 | 6 |
+| kd_tree | FNN | - | 5 | 5 | 5 |
 
 ### Fashion-MNIST, 1 thread
 
@@ -99,20 +104,21 @@ RcppAnnoy, FNN and RANN.
 
 | Method | Library | Build (s) | QPS @ 0.90 | QPS @ 0.95 | QPS @ 0.99 |
 |---|---|---:|---:|---:|---:|
-| hnsw | **annsearchR** | 17.3 | 23,310 | 15,848 | 9,970 |
-| hnsw | RcppHNSW | 67.6 | 5,568 | 4,016 | 2,711 |
-| hnsw | BiocNeighbors | 67.3 | 1,769 | 1,769 | 1,769 |
-| nndescent | **annsearchR** | 10.8 | 15,773 | 15,773 | 5,519 |
-| nndescent | rnndescent | 76.7 | 3,912 | 3,495 | 2,507 |
-| ivf | **annsearchR** | 0.5 | 34,602 | 34,602 | 29,412 |
-| annoy | **annsearchR** | 5.7 | 4,527 | 4,527 | 2,224 |
-| annoy | RcppAnnoy | 15.8 | 1,510 | 810 | 440 |
-| annoy | BiocNeighbors | 15.2 | 622 | 622 | n/a |
-| exhaustive | **annsearchR** | 0.2 | 6,039 | 6,039 | 6,039 |
-| kmknn | **annsearchR** | 0.5 | 5,970 | 5,970 | 5,970 |
-| kmknn | BiocNeighbors | 116.8 | 100 | 100 | 100 |
+| hnsw | **annsearchR** | 16.2 | 23,923 | 16,611 | 10,493 |
+| hnsw | RcppHNSW | 66.1 | 5,764 | 4,114 | 2,769 |
+| hnsw | BiocNeighbors | 66.9 | 1,772 | 1,772 | 1,772 |
+| nndescent | **annsearchR** | 9.4 | 25,445 | 21,053 | 7,831 |
+| nndescent | rnndescent | 77.1 | 3,864 | 3,416 | 2,519 |
+| pipnn | **annsearchR** | 2.4 | 20,000 | 14,599 | 9,699 |
+| ivf | **annsearchR** | 0.5 | 34,247 | 34,247 | 29,851 |
+| annoy | **annsearchR** | 5.8 | 4,476 | 4,476 | 2,182 |
+| annoy | RcppAnnoy | 15.9 | 1,516 | 799 | 435 |
+| annoy | BiocNeighbors | 15.4 | 612 | 612 | n/a |
+| exhaustive | **annsearchR** | 0.1 | 5,935 | 5,935 | 5,935 |
+| kmknn | **annsearchR** | 0.6 | 6,101 | 6,101 | 6,101 |
+| kmknn | BiocNeighbors | 116.3 | 100 | 100 | 100 |
+| kd_tree | RANN | - | 31 | 31 | 31 |
 | kd_tree | FNN | - | 30 | 30 | 30 |
-| kd_tree | RANN | - | 30 | 30 | 30 |
 
 ## What the numbers say
 
@@ -120,25 +126,30 @@ RcppAnnoy, FNN and RANN.
   every recall target on both datasets with 10 threads, and builds 1.9 to 2.4x
   faster. Recall at the same `ef_search` is within about 0.02 of RcppHNSW's,
   so the graphs are of the same quality; the Rust search is just quicker. On
-  one thread the gap widens to 3.7 to 4.2x: RcppHNSW gains more from extra
+  one thread the gap widens to 3.8 to 4.2x: RcppHNSW gains more from extra
   threads than annsearchR does.
-* **IVF:** builds in 0.4 s on Fashion-MNIST and 1.1 s on SIFT and, with 10
+* **IVF:** builds in 0.4 s on Fashion-MNIST and 1.0 s on SIFT and, with 10
   threads, is the fastest index at every recall target on
-  Fashion-MNIST and at 0.95 and 0.99 on SIFT. HNSW still wins at recall 0.90
+  Fashion-MNIST and at 0.95 and 0.99 on SIFT. NN-Descent wins at recall 0.90
   on SIFT. No other R package ships IVF.
-* **NN-Descent:** against rnndescent, 4.3x faster at recall 0.90 on
-  Fashion-MNIST and 18x on SIFT, with builds 7 to 9x faster.
+* **NN-Descent:** against rnndescent, 6x faster at recall 0.90 on
+  Fashion-MNIST and 63x on SIFT, with builds 8 to 11x faster. At recall 0.99
+  the gap closes to 3x and 9x.
+* **PiPNN:** the fastest graph build here, 6x quicker than HNSW on
+  Fashion-MNIST and 9x on SIFT, because it never runs a beam search while
+  building. It gives up 6 to 18% of HNSW's QPS at the same recall. No other R
+  package ships it.
 * **Annoy:** RcppAnnoy has no threaded query of its own. The "(threaded)"
   rows do what Seurat does: save the index to a temporary file and search it
   from C++ over a RcppThread pool (an idea from uwot), save cost included.
-  annsearchR still does 1.5 to 3.5x the QPS and builds 10 to 12x faster.
-* **Exact search:** annsearchR's KMKNN is now its fastest exact search on
-  10 threads: 1.5x its own brute force on Fashion-MNIST and 2.1x on SIFT, and
-  28 to 33x BiocNeighbors' KMKNN. On one thread the two are level. Both beat
-  the single-threaded FNN and RANN kd-trees by a mile, about 570x for brute
+  annsearchR still does 1.5 to 3.7x the QPS and builds 10 to 12x faster.
+* **Exact search:** annsearchR's KMKNN is its fastest exact search on
+  10 threads: 1.5x its own brute force on Fashion-MNIST and 2.8x on SIFT, and
+  31 to 39x BiocNeighbors' KMKNN. On one thread the two are level. Both beat
+  the single-threaded FNN and RANN kd-trees by a mile, about 560x for brute
   force on Fashion-MNIST.
 * **Builds:** BiocNeighbors builds its HNSW, Annoy and KMKNN indices on one
-  thread whatever `num.threads` says, which is where its 9.5 and 14.3 minute
+  thread whatever `num.threads` says, which is where its 9.3 and 14.3 minute
   SIFT builds come from.
 
 ## Single cell: Tahoe PCA
@@ -171,25 +182,29 @@ Seconds to the full graph at each recall target:
 
 | Method | Library | 500k @ 0.90 | 500k @ 0.95 | 500k @ 0.99 | 1M @ 0.90 | 1M @ 0.95 | 1M @ 0.99 |
 |---|---|---:|---:|---:|---:|---:|---:|
-| ivf | **annsearchR** | 1.2 | 1.2 | 1.5 | 2.9 | 2.9 | 3.8 |
-| nndescent, `knn_graph_nndescent()` | **annsearchR** | 2.1 | 2.1 | 2.1 | 4.9 | 4.9 | 4.9 |
-| nndescent, `$extract_knn()` | **annsearchR** | 2.4 | 2.4 | 2.4 | 6.2 | 6.2 | 6.2 |
-| kmknn (exact) | **annsearchR** | 4.2 | 4.2 | 4.2 | 12.6 | 12.6 | 12.6 |
-| annoy | **annsearchR** | 3.9 | 6.7 | 6.7 | 8.7 | 15.6 | 23.5 |
-| hnsw | **annsearchR** | 7.8 | 7.8 | 8.7 | 18.6 | 19.1 | 24.2 |
-| annoy | RcppAnnoy (threaded) | 29.4 | 32.6 | 39.7 | 68.1 | 85.0 | 108.7 |
+| ivf | **annsearchR** | 1.0 | 1.0 | 1.2 | 2.6 | 2.6 | 3.0 |
+| pipnn | **annsearchR** | 1.9 | 1.9 | 2.3 | 4.1 | 4.1 | 5.1 |
+| nndescent, `$extract_knn()` | **annsearchR** | 1.8 | 1.8 | 1.8 | 4.6 | 4.6 | 4.6 |
+| nndescent, `knn_graph_nndescent()` | **annsearchR** | 1.9 | 1.9 | 1.9 | 5.0 | 5.0 | 5.0 |
+| kmknn (exact) | **annsearchR** | 3.7 | 3.7 | 3.7 | 10.2 | 10.2 | 10.2 |
+| annoy | **annsearchR** | 3.6 | 6.4 | 6.4 | 8.5 | 15.3 | 23.1 |
+| hnsw | **annsearchR** | 7.4 | 7.4 | 8.4 | 18.2 | 18.7 | 23.8 |
+| annoy | RcppAnnoy (threaded) | 25.4 | 28.5 | 35.5 | 62.4 | 78.8 | 101.3 |
 
-* **Annoy is the slow part of the pipeline.** RcppAnnoy needs 68 s for the
+* **Annoy is the slow part of the pipeline.** RcppAnnoy needs 62 s for the
   1M graph at recall 0.90, most of it the single-threaded build. annsearchR's
-  own Annoy gets there in 8.7 s.
+  own Annoy gets there in 8.5 s.
 * **Exact beats approximate.** KMKNN gets the exact graph over 1M cells in
-  12.6 s, 5x faster than RcppAnnoy at recall 0.90.
-* **NN-Descent is the no-brainer.** 0.995 recall in 4.9 s at 1M, nothing to
-  tune. The graph is the build, so skipping the index saves another 20%.
-* **IVF is the fastest at every recall target**, 23x RcppAnnoy at 1M and
+  10.2 s, 6x faster than RcppAnnoy at recall 0.90.
+* **NN-Descent is the no-brainer.** 0.995 recall in 4.6 s at 1M, nothing to
+  tune. `knn_graph_nndescent()` is a touch slower than `$extract_knn()` now,
+  but it never holds the index, so it wins on peak memory.
+* **PiPNN gets there first among the graph indices**, 4.1 s at recall 0.96 on
+  1M cells: a 3.3 s build, then the self-query.
+* **IVF is the fastest at every recall target**, 24x RcppAnnoy at 1M and
   recall 0.90.
 * **HNSW is the wrong tool for this job.** Its query is nearly free, but the
-  16.5 s build dominates when you only want one graph.
+  16.1 s build dominates when you only want one graph.
 
 ### Queries per second, 1M cells
 
@@ -200,25 +215,27 @@ queries and recall@15.
 
 | Method | Library | Build (s) | QPS @ 0.90 | QPS @ 0.95 | QPS @ 0.99 |
 |---|---|---:|---:|---:|---:|
-| hnsw | **annsearchR** | 16.1 | 357,143 | 217,391 | 125,000 |
-| hnsw | RcppHNSW | 20.7 | 126,582 | 126,582 | 78,740 |
-| hnsw | BiocNeighbors | 152.1 | 77,519 | 77,519 | 77,519 |
-| nndescent | **annsearchR** | 10.1 | 277,778 | 200,000 | 70,423 |
-| nndescent | rnndescent | 151.0 | 2,202 | 2,202 | 1,983 |
-| ivf | **annsearchR** | 0.4 | 250,000 | 250,000 | 192,308 |
-| annoy | **annsearchR** | 2.2 | 83,333 | 43,103 | 29,070 |
-| annoy | RcppAnnoy (threaded) | 39.1 | 27,778 | 15,408 | 13,889 |
-| annoy | BiocNeighbors | 35.4 | 15,408 | 15,408 | 15,408 |
-| exhaustive | **annsearchR** | 0.1 | 4,583 | 4,583 | 4,583 |
-| kmknn | **annsearchR** | 0.4 | 56,497 | 56,497 | 56,497 |
-| kmknn | BiocNeighbors | 125.2 | 15,898 | 15,898 | 15,898 |
-| kd_tree | RANN | - | 146 | 146 | 146 |
-| kd_tree | FNN | - | 138 | 138 | 138 |
+| hnsw | **annsearchR** | 15.9 | 344,828 | 212,766 | 125,000 |
+| hnsw | RcppHNSW | 22.4 | 128,205 | 128,205 | 69,444 |
+| hnsw | BiocNeighbors | 154.4 | 74,074 | 74,074 | 74,074 |
+| nndescent | **annsearchR** | 7.9 | 384,615 | 270,270 | 90,909 |
+| nndescent | rnndescent | 150.4 | 1,844 | 1,844 | 1,771 |
+| pipnn | **annsearchR** | 3.2 | 232,558 | 172,414 | 108,696 |
+| ivf | **annsearchR** | 0.4 | 222,222 | 222,222 | 204,082 |
+| annoy | **annsearchR** | 2.2 | 80,645 | 41,667 | 28,169 |
+| annoy | RcppAnnoy (threaded) | 39.5 | 27,778 | 19,120 | 13,624 |
+| annoy | BiocNeighbors | 35.5 | 13,316 | 13,316 | 13,316 |
+| exhaustive | **annsearchR** | 0.1 | 4,303 | 4,303 | 4,303 |
+| kmknn | **annsearchR** | 0.5 | 68,027 | 68,027 | 68,027 |
+| kmknn | BiocNeighbors | 125.5 | 15,221 | 15,221 | 15,221 |
+| kd_tree | RANN | - | 144 | 144 | 144 |
+| kd_tree | FNN | - | 136 | 136 | 136 |
 
 Same picture as ann-benchmarks: annsearchR's Annoy does 2 to 3x the QPS of
-RcppAnnoy and builds 17x faster, HNSW is 1.6 to 2.8x RcppHNSW, NN-Descent 35
-to 126x rnndescent, and BiocNeighbors' single-threaded builds take 2 to 2.5
-minutes at 1M.
+RcppAnnoy and builds 18x faster, HNSW is 1.7 to 2.7x RcppHNSW, NN-Descent 51
+to 209x rnndescent, and BiocNeighbors' single-threaded builds take 2 to 2.6
+minutes at 1M. NN-Descent overtakes HNSW at recall 0.90 and 0.95 here; PiPNN
+trails HNSW by 13 to 33% on QPS but builds 5x faster.
 
 ## Caveats
 
@@ -232,8 +249,8 @@ minutes at 1M.
   matched it to the middle of the sweep instead (`ef.search = 80`,
   `search_k = 5,000`).
 * **rnndescent spends its time per query, not in the search.** Its QPS stays
-  flat across the whole `epsilon` sweep while recall climbs from 0.59 to 0.99
-  on SIFT. A fixed cost per call is about 0.25 s, about 5% of a 10,000-query
+  flat from `epsilon` 0 to 0.3 while recall climbs from 0.59 to 0.99 on SIFT;
+  only beyond that does the search itself start to cost. A fixed cost per call is about 0.25 s, about 5% of a 10,000-query
   call; the rest is roughly 0.44 ms per query regardless of `epsilon`. Where
   exactly that goes is inside its C++ code and wasn't profiled further.
 * **SIFT ground truth:** annsearchR's exhaustive search reaches recall

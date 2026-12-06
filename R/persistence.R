@@ -18,6 +18,7 @@
     nndescent = NNDescentIndex,
     vamana = VamanaIndex,
     nsg = NsgIndex,
+    pipnn = PipnnIndex,
     rnndescent = RnnDescentIndex
   )
 }
@@ -47,5 +48,8 @@ load_ann_index <- function(dir) {
   }
 
   ptr <- rs_ann_load(dir, params$algo)
-  do.call(cls$new, c(list(data = ptr, metric = params$metric), params$knobs))
+  # Knobs a later version renamed or dropped are skipped, so older bundles load
+  args <- names(formals(cls$public_methods$initialize))
+  knobs <- params$knobs[names(params$knobs) %in% args]
+  do.call(cls$new, c(list(data = ptr, metric = params$metric), knobs))
 }

@@ -217,3 +217,19 @@ pub fn opt_usize(x: Nullable<i32>) -> Option<usize> {
         Nullable::Null => None,
     }
 }
+
+/// Resolve an optional R double to an optional `f64`.
+///
+/// ### Params
+///
+/// * `x` - `NULL` or a finite double. Validated on the R side.
+///
+/// ### Returns
+///
+/// `None` for `NULL`, the value otherwise.
+pub fn opt_f64(x: Nullable<f64>) -> Option<f64> {
+    match x {
+        Nullable::NotNull(v) => Some(v),
+        Nullable::Null => None,
+    }
+}

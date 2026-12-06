@@ -46,7 +46,7 @@ annoy_trees <- 50L
 search_k_grid <- k * annoy_trees * c(1L, 2L, 5L, 10L, 20L, 50L, 100L)
 nprobe_grid <- c(2L, 4L, 8L, 16L, 32L, 64L, 128L)
 nndescent_k_graph <- 30L
-epsilon_grid <- c(0, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3)
+epsilon_grid <- c(0, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.75, 1)
 
 # data -------------------------------------------------------------------------
 
@@ -58,7 +58,7 @@ load_dataset <- function(name) {
     old <- options(timeout = max(3600, getOption("timeout")))
     on.exit(options(old), add = TRUE)
     url <- if (is_tahoe) {
-      "https://github.com/GregorLueg/annsearchR/releases/download/bench-data/%s.hdf5"
+      "https://github.com/bixverse/annsearchR/releases/download/bench-data/%s.hdf5"
     } else {
       "http://ann-benchmarks.com/%s.hdf5"
     }
@@ -406,20 +406,19 @@ ivf <- lapply(nprobe_grid, \(np) {
 
 # nndescent --------------------------------------------------------------------
 
-# Both build a k = 30 graph. rnndescent sweeps epsilon (search tolerance)
-# where annsearchR sweeps ef_search; equal recall is the common ground.
+# Both build a k = 30 graph and sweep epsilon, the search tolerance.
 cat("nndescent\n")
 b <- timed_build(
   "annsearchR nndescent",
   annsearchR::NNDescentIndex$new(ds$train, k_graph = nndescent_k_graph)
 )
-nndescent <- lapply(ef_grid, \(ef) {
-  b$index$ef_search <- ef
+nndescent <- lapply(epsilon_grid, \(eps) {
+  b$index$epsilon <- eps
   sweep_point(
     "annsearchR",
     "nndescent",
     b$build_s,
-    sprintf("ef=%d", ef),
+    sprintf("epsilon=%.2f", eps),
     \() b$index$predict(ds$test, k = k, return_dist = FALSE)$idx,
     all_rows
   )
@@ -458,11 +457,28 @@ nndescent <- c(
   })
 )
 
+# pipnn ------------------------------------------------------------------------
+
+# No R package ships PiPNN either; crate defaults (r = 32).
+cat("pipnn\n")
+b <- timed_build("annsearchR pipnn", annsearchR::PipnnIndex$new(ds$train))
+pipnn <- lapply(ef_grid, \(ef) {
+  b$index$ef_search <- ef
+  sweep_point(
+    "annsearchR",
+    "pipnn",
+    b$build_s,
+    sprintf("ef=%d", ef),
+    \() b$index$predict(ds$test, k = k, return_dist = FALSE)$idx,
+    all_rows
+  )
+})
+
 annsearchR::ann_set_threads(0L)
 
 # results ----------------------------------------------------------------------
 
-sweep <- data.table::rbindlist(c(exact, hnsw, annoy, ivf, nndescent))
+sweep <- data.table::rbindlist(c(exact, hnsw, annoy, ivf, nndescent, pipnn))
 
 # Best QPS each library reaches at or above each recall target. NA: never got
 # there on this grid.

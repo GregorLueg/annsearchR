@@ -14,7 +14,7 @@ q <- all_data[held_out, ]
 k <- 10L
 
 classes <- annsearchR:::.ann_classes()
-no_manhattan <- c("kmknn", "annoy", "balltree", "ivf", "soar", "lsh")
+no_manhattan <- c("kmknn", "annoy", "balltree", "ivf", "soar", "lsh", "pipnn")
 
 # BallTree's default budget (5% of points) is approximate by design
 build <- function(nm, metric) {

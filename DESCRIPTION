@@ -1,6 +1,6 @@
 Package: annsearchR
 Title: Fast Approximate Nearest Neighbour Search
-Version: 0.3.0
+Version: 0.4.0
 Authors@R: 
     c(
         person(
@@ -58,5 +58,5 @@ Config/Needs/benchmarks:
     scales
 Config/roxygen2/version: 8.1.1
 VignetteBuilder: quarto
-URL: https://gregorlueg.github.io/annsearchR/, https://github.com/GregorLueg/annsearchR
-BugReports: https://github.com/GregorLueg/annsearchR/issues
+URL: https://bixverse.github.io/annsearchR/, https://github.com/bixverse/annsearchR
+BugReports: https://github.com/bixverse/annsearchR/issues

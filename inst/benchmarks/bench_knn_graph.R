@@ -48,7 +48,14 @@ f <- hdf5r::H5File$new(path, "r")
 x <- t(f[["train"]][,])
 f$close_all()
 n <- nrow(x)
-cat(sprintf("%s: %d x %d, k = %d, threads = %d\n", dataset, n, ncol(x), k, threads))
+cat(sprintf(
+  "%s: %d x %d, k = %d, threads = %d\n",
+  dataset,
+  n,
+  ncol(x),
+  k,
+  threads
+))
 
 annsearchR::ann_set_threads(threads)
 Rcpp::sourceCpp(file.path("inst", "benchmarks", "annoy_search.cpp"))
@@ -114,18 +121,15 @@ rm(exact_graph)
 # annoy ------------------------------------------------------------------------
 
 cat("annoy\n")
-b <- timed_build(
-  "RcppAnnoy annoy",
-  {
-    a <- methods::new(RcppAnnoy::AnnoyEuclidean, ncol(x))
-    a$setSeed(42L)
-    for (i in seq_len(n)) {
-      a$addItem(i - 1L, x[i, ])
-    }
-    a$build(annoy_trees)
-    a
+b <- timed_build("RcppAnnoy annoy", {
+  a <- methods::new(RcppAnnoy::AnnoyEuclidean, ncol(x))
+  a$setSeed(42L)
+  for (i in seq_len(n)) {
+    a$addItem(i - 1L, x[i, ])
   }
-)
+  a$build(annoy_trees)
+  a
+})
 for (sk in search_k_grid) {
   res[[length(res) + 1L]] <- graph_point(
     "RcppAnnoy (threaded)",
@@ -190,6 +194,22 @@ for (np in nprobe_grid) {
   )
 }
 
+# pipnn ------------------------------------------------------------------------
+
+cat("pipnn\n")
+b <- timed_build("annsearchR pipnn", annsearchR::PipnnIndex$new(x))
+for (ef in ef_grid) {
+  b$index$ef_search <- ef
+  res[[length(res) + 1L]] <- graph_point(
+    "annsearchR",
+    "pipnn",
+    b$build_s,
+    sprintf("ef=%d", ef),
+    \() b$index$query_self(k = k, return_dist = FALSE)$idx
+  )
+}
+rm(b)
+
 # nndescent --------------------------------------------------------------------
 
 # The graph comes out of the build, so there is no search knob: k_graph trades
@@ -214,7 +234,8 @@ for (kg in k_graph_grid) {
     "nndescent graph",
     0,
     sprintf("k_graph=%d", kg),
-    \() annsearchR::knn_graph_nndescent(x, k_graph = kg, return_dist = FALSE)$idx
+    \()
+      annsearchR::knn_graph_nndescent(x, k_graph = kg, return_dist = FALSE)$idx
   )
 }
 
@@ -228,7 +249,8 @@ summary <- data.table::rbindlist(lapply(c(0.9, 0.95, 0.99), \(thr) {
   sweep[,
     .(
       target = thr,
-      total_s = if (any(recall >= thr)) min(total_s[recall >= thr]) else NA_real_
+      total_s = if (any(recall >= thr)) min(total_s[recall >= thr]) else
+        NA_real_
     ),
     by = .(library, method)
   ]
@@ -240,7 +262,19 @@ summary <- data.table::dcast(
 )
 
 cat("\nsweep\n")
-print(sweep[, .(library, method, param, build_s, query_s, total_s, recall = round(recall, 4))], nrows = 200, digits = 3)
+print(
+  sweep[, .(
+    library,
+    method,
+    param,
+    build_s,
+    query_s,
+    total_s,
+    recall = round(recall, 4)
+  )],
+  nrows = 200,
+  digits = 3
+)
 cat("\nseconds to the full graph at recall target\n")
 print(summary, digits = 3)
 

@@ -1,4 +1,4 @@
-url: https://gregorlueg.github.io/annsearchR/
+url: https://bixverse.github.io/annsearchR/
 
 template:
   bootstrap: 5
@@ -22,7 +22,7 @@ navbar:
   components:
     github:
       icon: fab fa-github
-      href: https://github.com/GregorLueg/annsearchR
+      href: https://github.com/bixverse/annsearchR
       aria-label: GitHub
 
 articles:
@@ -57,6 +57,7 @@ reference:
       - NNDescentIndex
       - VamanaIndex
       - NsgIndex
+      - PipnnIndex
       - RnnDescentIndex
   - title: "kNN graphs"
     desc: "The kNN graph of the data, no index kept"
